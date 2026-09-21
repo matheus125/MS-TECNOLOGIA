@@ -1,0 +1,1364 @@
+[
+  {
+    "path": "/",
+    "roles": [],
+    "requiresAuth": false,
+    "redirect": "/login"
+  },
+  {
+    "path": "/login",
+    "roles": [],
+    "requiresAuth": false,
+    "component": "@/pages/LoginPage.vue"
+  },
+  {
+    "path": "/dashboard",
+    "roles": [],
+    "requiresAuth": true,
+    "component": "@/pages/DashboardPage.vue"
+  },
+  {
+    "path": "/perfil",
+    "roles": [],
+    "requiresAuth": true,
+    "component": "@/pages/ProfilePage.vue"
+  },
+  {
+    "path": "/403",
+    "roles": [],
+    "requiresAuth": true,
+    "component": "@/pages/ErrorForbidden.vue"
+  },
+  {
+    "path": "/erro",
+    "roles": [],
+    "requiresAuth": true,
+    "component": "@/pages/ErrorGeneric.vue"
+  },
+  {
+    "path": "/manutencao",
+    "roles": [],
+    "requiresAuth": false,
+    "component": "@/pages/MaintenancePage.vue"
+  },
+  {
+    "path": "/superadmin/dashboard",
+    "roles": [
+      "super_admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/superadmin/SuperAdminDashboard.vue"
+  },
+  {
+    "path": "/superadmin/tenants",
+    "roles": [
+      "super_admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/superadmin/TenantsPage.vue"
+  },
+  {
+    "path": "/superadmin/cadastros",
+    "roles": [
+      "super_admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/superadmin/TenantRegistrationsPage.vue"
+  },
+  {
+    "path": "/superadmin/planos",
+    "roles": [
+      "super_admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/superadmin/PlansPage.vue"
+  },
+  {
+    "path": "/superadmin/assinaturas",
+    "roles": [
+      "super_admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/superadmin/SubscriptionsPage.vue"
+  },
+  {
+    "path": "/superadmin/pagamentos",
+    "roles": [
+      "super_admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/superadmin/SaasPaymentsPage.vue"
+  },
+  {
+    "path": "/superadmin/logs",
+    "roles": [
+      "super_admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/superadmin/GlobalLogsPage.vue"
+  },
+  {
+    "path": "/superadmin/configuracoes",
+    "roles": [
+      "super_admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/superadmin/GlobalSettingsPage.vue"
+  },
+  {
+    "path": "/admin/dashboard",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/AdminDashboard.vue"
+  },
+  {
+    "path": "/admin/clientes",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/ClientsPage.vue"
+  },
+  {
+    "path": "/admin/leads",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/LeadsPage.vue"
+  },
+  {
+    "path": "/admin/orcamentos",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/QuotesPage.vue"
+  },
+  {
+    "path": "/admin/orcamentos/:id",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/QuoteDetailPage.vue"
+  },
+  {
+    "path": "/admin/projetos",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/ServiceProjectsPage.vue"
+  },
+  {
+    "path": "/admin/propostas",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/ProposalsPage.vue"
+  },
+  {
+    "path": "/admin/pipeline",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/ClientPipelinePage.vue"
+  },
+  {
+    "path": "/admin/contratos",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/ContractsPage.vue"
+  },
+  {
+    "path": "/admin/documentos",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/DocumentsPage.vue"
+  },
+  {
+    "path": "/admin/modelos-documentos",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/DocumentTemplatesPage.vue"
+  },
+  {
+    "path": "/admin/emails",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/EmailLogsPage.vue"
+  },
+  {
+    "path": "/admin/lembretes",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/ReminderLogsPage.vue"
+  },
+  {
+    "path": "/admin/mensagens-clientes",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/ClientMessagesPage.vue"
+  },
+  {
+    "path": "/admin/whatsapp",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/WhatsappMessagesPage.vue"
+  },
+  {
+    "path": "/admin/agenda",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/AppointmentsPage.vue"
+  },
+  {
+    "path": "/admin/ordens-servico",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/ServiceOrdersPage.vue"
+  },
+  {
+    "path": "/admin/equipamentos",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/ClientEquipmentsPage.vue"
+  },
+  {
+    "path": "/admin/estoque",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/StockItemsPage.vue"
+  },
+  {
+    "path": "/admin/estoque-movimentos",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/StockMovementsPage.vue"
+  },
+  {
+    "path": "/admin/funcionarios",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/EmployeesPage.vue"
+  },
+  {
+    "path": "/admin/suporte",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/suporte/ChamadosPage.vue"
+  },
+  {
+    "path": "/admin/fila-atendimento",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/SupportQueuePage.vue"
+  },
+  {
+    "path": "/admin/automacoes",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/AutomationRulesPage.vue"
+  },
+  {
+    "path": "/admin/automacoes-logs",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/AutomationLogsPage.vue"
+  },
+  {
+    "path": "/admin/produtividade",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/ProductivityDashboardPage.vue"
+  },
+  {
+    "path": "/admin/avaliacoes",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/ServiceRatingsPage.vue"
+  },
+  {
+    "path": "/admin/solicitacoes-suporte",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/PublicSupportRequestsPage.vue"
+  },
+  {
+    "path": "/admin/candidaturas",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/JobApplicationsPage.vue"
+  },
+  {
+    "path": "/admin/financeiro",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/financeiro/FaturasPage.vue"
+  },
+  {
+    "path": "/admin/fluxo-caixa",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/financeiro/CashFlowPage.vue"
+  },
+  {
+    "path": "/admin/despesas",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/financeiro/ExpensesPage.vue"
+  },
+  {
+    "path": "/admin/comissoes",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/CommissionsPage.vue"
+  },
+  {
+    "path": "/admin/metas",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/GoalsPage.vue"
+  },
+  {
+    "path": "/admin/bi",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/BusinessIntelligencePage.vue"
+  },
+  {
+    "path": "/admin/rh",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/HrDashboardPage.vue"
+  },
+  {
+    "path": "/admin/ponto",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/TimeEntriesPage.vue"
+  },
+  {
+    "path": "/admin/jornadas",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/WorkShiftsPage.vue"
+  },
+  {
+    "path": "/admin/ferias",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/VacationsPage.vue"
+  },
+  {
+    "path": "/admin/beneficios",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/EmployeeBenefitsPage.vue"
+  },
+  {
+    "path": "/admin/folhas",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/PayrollsPage.vue"
+  },
+  {
+    "path": "/admin/onboarding",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/EmployeeOnboardingsPage.vue"
+  },
+  {
+    "path": "/admin/offboarding",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/EmployeeOffboardingsPage.vue"
+  },
+  {
+    "path": "/admin/documentos-funcionarios",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/EmployeeDocumentsPage.vue"
+  },
+  {
+    "path": "/admin/usuarios",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/UsersPage.vue"
+  },
+  {
+    "path": "/admin/comunicados",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/AnnouncementsPage.vue"
+  },
+  {
+    "path": "/admin/auditoria",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/AuditLogsPage.vue"
+  },
+  {
+    "path": "/admin/seguranca",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/SecurityEventsPage.vue"
+  },
+  {
+    "path": "/admin/permissoes",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/PermissionsPage.vue"
+  },
+  {
+    "path": "/admin/sessoes",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/UserSessionsPage.vue"
+  },
+  {
+    "path": "/admin/privacidade",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/PrivacyRequestsPage.vue"
+  },
+  {
+    "path": "/admin/consentimentos",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/UserConsentsPage.vue"
+  },
+  {
+    "path": "/admin/saude",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/SystemHealthPage.vue"
+  },
+  {
+    "path": "/admin/erros",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/ErrorLogsPage.vue"
+  },
+  {
+    "path": "/admin/manutencao",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/MaintenancePage.vue"
+  },
+  {
+    "path": "/admin/backups",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/BackupsPage.vue"
+  },
+  {
+    "path": "/admin/relatorios",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/ReportsPage.vue"
+  },
+  {
+    "path": "/admin/relatorios-operacionais",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/OperationalReportsPage.vue"
+  },
+  {
+    "path": "/admin/configuracoes",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/SettingsPage.vue"
+  },
+  {
+    "path": "/admin/tenants",
+    "roles": [
+      "admin"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/TenantsPage.vue"
+  },
+  {
+    "path": "/cliente/dashboard",
+    "roles": [
+      "cliente"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/cliente/ClienteDashboard.vue"
+  },
+  {
+    "path": "/cliente/dados",
+    "roles": [
+      "cliente"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/cliente/MeusDadosPage.vue"
+  },
+  {
+    "path": "/cliente/servicos",
+    "roles": [
+      "cliente"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/cliente/MeusServicosPage.vue"
+  },
+  {
+    "path": "/cliente/orcamentos",
+    "roles": [
+      "cliente"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/cliente/MeusOrcamentosPage.vue"
+  },
+  {
+    "path": "/cliente/orcamentos/:id",
+    "roles": [
+      "cliente"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/cliente/MeuOrcamentoDetalhePage.vue"
+  },
+  {
+    "path": "/cliente/aceites",
+    "roles": [
+      "cliente"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/cliente/MeusAceitesPage.vue"
+  },
+  {
+    "path": "/cliente/solicitar-servico",
+    "roles": [
+      "cliente"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/cliente/SolicitarServicoPage.vue"
+  },
+  {
+    "path": "/cliente/contratos",
+    "roles": [
+      "cliente"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/cliente/MeusContratosPage.vue"
+  },
+  {
+    "path": "/cliente/agenda",
+    "roles": [
+      "cliente"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/cliente/MinhaAgendaPage.vue"
+  },
+  {
+    "path": "/cliente/ordens-servico",
+    "roles": [
+      "cliente"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/cliente/MinhasOrdensServicoPage.vue"
+  },
+  {
+    "path": "/cliente/equipamentos",
+    "roles": [
+      "cliente"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/cliente/MeusEquipamentosPage.vue"
+  },
+  {
+    "path": "/cliente/chamados",
+    "roles": [
+      "cliente"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/cliente/MeusChamadosPage.vue"
+  },
+  {
+    "path": "/cliente/faturas",
+    "roles": [
+      "cliente"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/cliente/MinhasFaturasPage.vue"
+  },
+  {
+    "path": "/cliente/documentos",
+    "roles": [
+      "cliente"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/cliente/MeusDocumentosPage.vue"
+  },
+  {
+    "path": "/cliente/pdfs",
+    "roles": [
+      "cliente"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/cliente/MeusPdfsPage.vue"
+  },
+  {
+    "path": "/cliente/mensagens",
+    "roles": [
+      "cliente"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/cliente/MinhasMensagensPage.vue"
+  },
+  {
+    "path": "/cliente/cobrancas",
+    "roles": [
+      "cliente"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/cliente/MinhasCobrancasPage.vue"
+  },
+  {
+    "path": "/cliente/privacidade",
+    "roles": [
+      "cliente"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/cliente/MinhaPrivacidadePage.vue"
+  },
+  {
+    "path": "/cliente/consentimentos",
+    "roles": [
+      "cliente"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/cliente/MeusConsentimentosPage.vue"
+  },
+  {
+    "path": "/cliente/sessoes",
+    "roles": [
+      "cliente"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/cliente/MinhasSessoesPage.vue"
+  },
+  {
+    "path": "/cliente/avaliar-atendimento",
+    "roles": [
+      "cliente"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/cliente/AvaliarAtendimentoPage.vue"
+  },
+  {
+    "path": "/suporte/dashboard",
+    "roles": [
+      "suporte"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/suporte/SuporteDashboard.vue"
+  },
+  {
+    "path": "/suporte/chamados",
+    "roles": [
+      "suporte"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/suporte/ChamadosPage.vue"
+  },
+  {
+    "path": "/suporte/fila",
+    "roles": [
+      "suporte"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/suporte/FilaAtendimentoPage.vue"
+  },
+  {
+    "path": "/suporte/produtividade",
+    "roles": [
+      "suporte"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/suporte/ProdutividadePage.vue"
+  },
+  {
+    "path": "/suporte/agenda",
+    "roles": [
+      "suporte"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/suporte/AgendaSuportePage.vue"
+  },
+  {
+    "path": "/suporte/ordens-servico",
+    "roles": [
+      "suporte"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/suporte/OrdensServicoPage.vue"
+  },
+  {
+    "path": "/suporte/equipamentos",
+    "roles": [
+      "suporte"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/suporte/EquipamentosClientePage.vue"
+  },
+  {
+    "path": "/suporte/clientes",
+    "roles": [
+      "suporte"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/suporte/ClientesSuportePage.vue"
+  },
+  {
+    "path": "/suporte/historico",
+    "roles": [
+      "suporte"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/suporte/HistoricoPage.vue"
+  },
+  {
+    "path": "/suporte/slas",
+    "roles": [
+      "suporte"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/suporte/SupportSlasPage.vue"
+  },
+  {
+    "path": "/suporte/base-conhecimento",
+    "roles": [
+      "suporte"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/suporte/KnowledgeBasePage.vue"
+  },
+  {
+    "path": "/financeiro/dashboard",
+    "roles": [
+      "financeiro"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/financeiro/FinanceiroDashboard.vue"
+  },
+  {
+    "path": "/financeiro/contas-receber",
+    "roles": [
+      "financeiro"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/financeiro/ContasReceberPage.vue"
+  },
+  {
+    "path": "/financeiro/contas-pagar",
+    "roles": [
+      "financeiro"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/financeiro/ContasPagarPage.vue"
+  },
+  {
+    "path": "/financeiro/faturas",
+    "roles": [
+      "financeiro"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/financeiro/FaturasPage.vue"
+  },
+  {
+    "path": "/financeiro/pagamentos",
+    "roles": [
+      "financeiro"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/financeiro/PagamentosPage.vue"
+  },
+  {
+    "path": "/financeiro/servicos-recorrentes",
+    "roles": [
+      "financeiro"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/financeiro/RecurringServicesPage.vue"
+  },
+  {
+    "path": "/financeiro/cadastros",
+    "roles": [
+      "financeiro"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/financeiro/FinancialReferencesPage.vue"
+  },
+  {
+    "path": "/financeiro/contratos",
+    "roles": [
+      "financeiro"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/ContractsPage.vue"
+  },
+  {
+    "path": "/financeiro/relatorios",
+    "roles": [
+      "financeiro"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/financeiro/RelatoriosFinanceirosPage.vue"
+  },
+  {
+    "path": "/financeiro/fluxo-caixa",
+    "roles": [
+      "financeiro"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/financeiro/CashFlowPage.vue"
+  },
+  {
+    "path": "/financeiro/despesas",
+    "roles": [
+      "financeiro"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/financeiro/ExpensesPage.vue"
+  },
+  {
+    "path": "/financeiro/comissoes",
+    "roles": [
+      "financeiro"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/financeiro/CommissionsPage.vue"
+  },
+  {
+    "path": "/financeiro/metas",
+    "roles": [
+      "financeiro"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/financeiro/GoalsPage.vue"
+  },
+  {
+    "path": "/financeiro/bi",
+    "roles": [
+      "financeiro"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/financeiro/BusinessIntelligencePage.vue"
+  },
+  {
+    "path": "/financeiro/dre",
+    "roles": [
+      "financeiro"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/financeiro/DrePage.vue"
+  },
+  {
+    "path": "/financeiro/lembretes",
+    "roles": [
+      "financeiro"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/financeiro/ReminderLogsPage.vue"
+  },
+  {
+    "path": "/funcionario/dashboard",
+    "roles": [
+      "funcionario"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/funcionario/FuncionarioDashboard.vue"
+  },
+  {
+    "path": "/funcionario/perfil",
+    "roles": [
+      "funcionario"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/ProfilePage.vue"
+  },
+  {
+    "path": "/funcionario/tarefas",
+    "roles": [
+      "funcionario"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/funcionario/MinhasTarefasPage.vue"
+  },
+  {
+    "path": "/funcionario/tarefas-detalhe",
+    "roles": [
+      "funcionario"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/funcionario/MinhasTarefasDetalhePage.vue"
+  },
+  {
+    "path": "/funcionario/ponto",
+    "roles": [
+      "funcionario"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/funcionario/MeuPontoPage.vue"
+  },
+  {
+    "path": "/funcionario/ferias",
+    "roles": [
+      "funcionario"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/funcionario/MinhasFeriasPage.vue"
+  },
+  {
+    "path": "/funcionario/beneficios",
+    "roles": [
+      "funcionario"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/funcionario/MeusBeneficiosPage.vue"
+  },
+  {
+    "path": "/funcionario/folha",
+    "roles": [
+      "funcionario"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/funcionario/MinhaFolhaPage.vue"
+  },
+  {
+    "path": "/funcionario/documentos",
+    "roles": [
+      "funcionario"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/funcionario/MeusDocumentosPage.vue"
+  },
+  {
+    "path": "/funcionario/produtividade",
+    "roles": [
+      "funcionario"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/funcionario/ProdutividadePage.vue"
+  },
+  {
+    "path": "/funcionario/agenda",
+    "roles": [
+      "funcionario"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/funcionario/MinhaAgendaPage.vue"
+  },
+  {
+    "path": "/funcionario/ordens-servico",
+    "roles": [
+      "funcionario"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/funcionario/MinhasOrdensServicoPage.vue"
+  },
+  {
+    "path": "/funcionario/estoque",
+    "roles": [
+      "funcionario"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/funcionario/EstoqueDisponivelPage.vue"
+  },
+  {
+    "path": "/funcionario/projetos",
+    "roles": [
+      "funcionario"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/funcionario/MeusProjetosPage.vue"
+  },
+  {
+    "path": "/funcionario/chamados",
+    "roles": [
+      "funcionario"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/funcionario/ChamadosAtribuidosPage.vue"
+  },
+  {
+    "path": "/funcionario/comunicados",
+    "roles": [
+      "funcionario"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/funcionario/ComunicadosPage.vue"
+  },
+  {
+    "path": "/rh/dashboard",
+    "roles": [
+      "rh"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/rh/RhDashboard.vue"
+  },
+  {
+    "path": "/rh/funcionarios",
+    "roles": [
+      "rh"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/EmployeesPage.vue"
+  },
+  {
+    "path": "/rh/ponto",
+    "roles": [
+      "rh"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/TimeEntriesPage.vue"
+  },
+  {
+    "path": "/rh/jornadas",
+    "roles": [
+      "rh"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/WorkShiftsPage.vue"
+  },
+  {
+    "path": "/rh/ferias",
+    "roles": [
+      "rh"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/VacationsPage.vue"
+  },
+  {
+    "path": "/rh/beneficios",
+    "roles": [
+      "rh"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/EmployeeBenefitsPage.vue"
+  },
+  {
+    "path": "/rh/folhas",
+    "roles": [
+      "rh"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/PayrollsPage.vue"
+  },
+  {
+    "path": "/rh/onboarding",
+    "roles": [
+      "rh"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/EmployeeOnboardingsPage.vue"
+  },
+  {
+    "path": "/rh/offboarding",
+    "roles": [
+      "rh"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/EmployeeOffboardingsPage.vue"
+  },
+  {
+    "path": "/rh/documentos",
+    "roles": [
+      "rh"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/EmployeeDocumentsPage.vue"
+  },
+  {
+    "path": "/comercial/dashboard",
+    "roles": [
+      "comercial"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/comercial/ComercialDashboard.vue"
+  },
+  {
+    "path": "/comercial/leads",
+    "roles": [
+      "comercial"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/LeadsPage.vue"
+  },
+  {
+    "path": "/comercial/pipeline",
+    "roles": [
+      "comercial"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/ClientPipelinePage.vue"
+  },
+  {
+    "path": "/comercial/orcamentos",
+    "roles": [
+      "comercial"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/QuotesPage.vue"
+  },
+  {
+    "path": "/comercial/propostas",
+    "roles": [
+      "comercial"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/ProposalsPage.vue"
+  },
+  {
+    "path": "/comercial/clientes",
+    "roles": [
+      "comercial"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/ClientsPage.vue"
+  },
+  {
+    "path": "/customer-success/dashboard",
+    "roles": [
+      "customer_success"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/customer-success/CustomerSuccessDashboard.vue"
+  },
+  {
+    "path": "/customer-success/clientes",
+    "roles": [
+      "customer_success"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/ClientsPage.vue"
+  },
+  {
+    "path": "/customer-success/projetos",
+    "roles": [
+      "customer_success"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/ServiceProjectsPage.vue"
+  },
+  {
+    "path": "/customer-success/chamados",
+    "roles": [
+      "customer_success"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/suporte/ChamadosPage.vue"
+  },
+  {
+    "path": "/customer-success/contratos",
+    "roles": [
+      "customer_success"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/ContractsPage.vue"
+  },
+  {
+    "path": "/customer-success/documentos",
+    "roles": [
+      "customer_success"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/DocumentsPage.vue"
+  },
+  {
+    "path": "/compliance/dashboard",
+    "roles": [
+      "compliance"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/compliance/ComplianceDashboard.vue"
+  },
+  {
+    "path": "/compliance/privacidade",
+    "roles": [
+      "compliance"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/PrivacyRequestsPage.vue"
+  },
+  {
+    "path": "/compliance/consentimentos",
+    "roles": [
+      "compliance"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/UserConsentsPage.vue"
+  },
+  {
+    "path": "/compliance/auditoria",
+    "roles": [
+      "compliance"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/AuditLogsPage.vue"
+  },
+  {
+    "path": "/compliance/seguranca",
+    "roles": [
+      "compliance"
+    ],
+    "requiresAuth": true,
+    "component": "@/pages/admin/SecurityEventsPage.vue"
+  },
+  {
+    "path": "/detalhes/clientes/:id",
+    "roles": [],
+    "requiresAuth": true,
+    "component": "@/pages/details/ClientDetailPage.vue"
+  },
+  {
+    "path": "/detalhes/chamados/:id",
+    "roles": [],
+    "requiresAuth": true,
+    "component": "@/pages/details/TicketDetailPage.vue"
+  },
+  {
+    "path": "/detalhes/faturas/:id",
+    "roles": [],
+    "requiresAuth": true,
+    "component": "@/pages/details/InvoiceDetailPage.vue"
+  },
+  {
+    "path": "/detalhes/contratos/:id",
+    "roles": [],
+    "requiresAuth": true,
+    "component": "@/pages/details/ContractDetailPage.vue"
+  },
+  {
+    "path": "/detalhes/propostas/:id",
+    "roles": [],
+    "requiresAuth": true,
+    "component": "@/pages/details/ProposalDetailPage.vue"
+  },
+  {
+    "path": "/detalhes/servicos/:id",
+    "roles": [],
+    "requiresAuth": true,
+    "component": "@/pages/details/ServiceProjectDetailPage.vue"
+  },
+  {
+    "path": "/detalhes/funcionarios/:id",
+    "roles": [],
+    "requiresAuth": true,
+    "component": "@/pages/details/EmployeeDetailPage.vue"
+  },
+  {
+    "path": "/:catchAll(.*)*",
+    "roles": [],
+    "requiresAuth": false,
+    "component": "@/pages/ErrorNotFound.vue"
+  }
+]

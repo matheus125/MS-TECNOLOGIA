@@ -1,0 +1,55 @@
+@import './theme.scss';
+
+body {
+  color: var(--ms-text);
+  background: var(--ms-background);
+}
+
+.login-page {
+  min-height: 100vh;
+  padding: 24px;
+  background: var(--ms-primary-dark);
+}
+
+.login-card {
+  width: min(100%, 420px);
+  border-radius: 12px;
+  border: 1px solid var(--ms-border);
+  box-shadow: 0 16px 40px rgba(16, 24, 40, 0.16);
+}
+
+.login-card h1,
+.page-shell .text-h4,
+.page-shell .text-h5 {
+  color: var(--ms-title);
+}
+
+.auth-logo {
+  display: block;
+  width: min(100%, 260px);
+  height: auto;
+  margin: 0 auto 20px;
+}
+
+.dashboard-page {
+  background: var(--ms-background);
+}
+
+.page-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+@media (max-width: 599px) {
+  .login-page {
+    padding: 16px;
+  }
+
+  .login-card {
+    width: 100%;
+  }
+
+  .page-shell {
+    width: 100%;
+  }
+}

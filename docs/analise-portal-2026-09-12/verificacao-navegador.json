@@ -1,0 +1,56 @@
+{
+  "login": "success",
+  "results": [
+    {
+      "path": "/admin/dashboard",
+      "finalPath": "/admin/dashboard",
+      "apiErrors": [],
+      "bodyHasError": false
+    },
+    {
+      "path": "/admin/clientes",
+      "finalPath": "/admin/clientes",
+      "apiErrors": [],
+      "bodyHasError": false
+    },
+    {
+      "path": "/admin/orcamentos",
+      "finalPath": "/admin/orcamentos",
+      "apiErrors": [],
+      "bodyHasError": false
+    },
+    {
+      "path": "/admin/funcionarios",
+      "finalPath": "/admin/funcionarios",
+      "apiErrors": [],
+      "bodyHasError": false
+    },
+    {
+      "path": "/admin/usuarios",
+      "finalPath": "/admin/usuarios",
+      "apiErrors": [],
+      "bodyHasError": false
+    },
+    {
+      "path": "/admin/configuracoes",
+      "finalPath": "/admin/configuracoes",
+      "apiErrors": [],
+      "bodyHasError": false
+    }
+  ],
+  "errors": [],
+  "failed": [
+    {
+      "url": "http://127.0.0.1:8000/api/notifications?per_page=8",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/notifications/unread-count",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/dashboard",
+      "error": "net::ERR_ABORTED"
+    }
+  ]
+}

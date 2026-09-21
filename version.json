@@ -1,0 +1,7 @@
+{
+  "version": "0.9.0",
+  "release_date": "2026-06-26",
+  "environment": "development",
+  "commit_hash": null,
+  "notes": "Base de segurança, auditoria, manutenção, homologação e SaaS inicial."
+}

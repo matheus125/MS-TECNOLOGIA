@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planos | MS Soluções em Tecnologia</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/cookies.css">
+  <style>
+    .plans-page { min-height: 100vh; background: #f6f7fb; color: #18203a; }
+    .plans-hero { max-width: 1120px; margin: 0 auto; padding: 120px 24px 40px; text-align: center; }
+    .plans-hero h1 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3.4rem); }
+    .plans-grid { max-width: 1120px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .plan-card { background: #fff; border: 1px solid #e5e8f2; border-radius: 12px; padding: 24px; box-shadow: 0 18px 50px rgba(24, 32, 58, .08); }
+    .plan-card h2 { margin: 0 0 8px; color: #24257c; }
+    .plan-price { font-size: 2rem; font-weight: 800; margin: 16px 0; }
+    .plan-features { padding-left: 18px; color: #536079; min-height: 110px; }
+    .tenant-form { max-width: 720px; margin: 32px auto 80px; background: #fff; border: 1px solid #e5e8f2; border-radius: 12px; padding: 24px; }
+    .tenant-form form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .tenant-form input, .tenant-form select { width: 100%; border: 1px solid #d8deec; border-radius: 8px; padding: 13px 14px; }
+    .tenant-form .full { grid-column: 1 / -1; }
+    .button-primary { border: 0; border-radius: 999px; background: #24257c; color: #fff; padding: 13px 22px; cursor: pointer; }
+    .form-message { margin-top: 16px; color: #24257c; font-weight: 700; }
+    @media (max-width: 720px) { .tenant-form form { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="plans-page">
+    <section class="plans-hero">
+      <h1>Planos para operar sua empresa com mais controle</h1>
+      <p>Escolha um plano, envie o cadastro e nossa equipe ativa o ambiente da sua empresa.</p>
+    </section>
+
+    <section id="plans" class="plans-grid" aria-live="polite"></section>
+
+    <section class="tenant-form" id="cadastro">
+      <h2>Começar agora</h2>
+      <form id="tenant-registration-form">
+        <input name="company_name" placeholder="Razão social" required>
+        <input name="trade_name" placeholder="Nome fantasia">
+        <input name="document" placeholder="CNPJ">
+        <input name="responsible_name" placeholder="Responsável" required>
+        <input name="responsible_email" placeholder="Email do responsável" type="email" required>
+        <input name="responsible_phone" placeholder="Telefone/WhatsApp">
+        <select name="selected_plan_id" class="full" required>
+          <option value="">Selecione um plano</option>
+        </select>
+        <button class="button-primary full" type="submit">Enviar cadastro</button>
+      </form>
+      <div class="form-message" id="tenant-form-message"></div>
+    </section>
+  </main>
+
+  <script src="assets/js/cookies.js"></script>
+  <script>
+    const API_URL = window.MS_PUBLIC_API_URL || '/api'
+    const plansContainer = document.querySelector('#plans')
+    const planSelect = document.querySelector('[name="selected_plan_id"]')
+    const message = document.querySelector('#tenant-form-message')
+
+    async function loadPlans() {
+      const response = await fetch(`${API_URL}/public/plans`, { headers: { Accept: 'application/json' } })
+      const payload = await response.json()
+      const plans = payload.data || []
+
+      plansContainer.innerHTML = plans.map(plan => `
+        <article class="plan-card">
+          <h2>${plan.name}</h2>
+          <p>${plan.description || ''}</p>
+          <div class="plan-price">R$ ${Number(plan.price || 0).toFixed(2).replace('.', ',')}</div>
+          <ul class="plan-features">
+            <li>${plan.max_users || 'Ilimitados'} usuários</li>
+            <li>${plan.max_clients || 'Ilimitados'} clientes</li>
+            <li>${plan.max_tickets_per_month || 'Ilimitados'} chamados/mês</li>
+            <li>${plan.allow_trial ? `${plan.trial_days} dias de teste` : 'Ativação comercial'}</li>
+          </ul>
+          <a class="button-primary" href="#cadastro" data-plan-id="${plan.id}">Começar agora</a>
+        </article>
+      `).join('')
+
+      planSelect.innerHTML += plans.map(plan => `<option value="${plan.id}">${plan.name}</option>`).join('')
+
+      document.querySelectorAll('[data-plan-id]').forEach(button => {
+        button.addEventListener('click', () => {
+          planSelect.value = button.dataset.planId
+        })
+      })
+    }
+
+    document.querySelector('#tenant-registration-form').addEventListener('submit', async event => {
+      event.preventDefault()
+      message.textContent = 'Enviando cadastro...'
+      const data = Object.fromEntries(new FormData(event.currentTarget))
+
+      try {
+        const response = await fetch(`${API_URL}/public/tenant-registration`, {
+          method: 'POST',
+          headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        })
+        const payload = await response.json()
+        if (!response.ok) throw new Error(payload.message || 'Erro ao enviar cadastro.')
+        event.currentTarget.reset()
+        message.textContent = 'Cadastro recebido. Nossa equipe entrará em contato para ativação.'
+      } catch (error) {
+        message.textContent = error.message
+      }
+    })
+
+    loadPlans().catch(() => {
+      plansContainer.innerHTML = '<p>Não foi possível carregar os planos agora.</p>'
+    })
+  </script>
+</body>
+</html>

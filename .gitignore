@@ -1,0 +1,22 @@
+/backend/laravel/vendor/
+/backend/laravel/.env
+/backend/laravel/database/*.sqlite
+/backend/laravel/storage/logs/*.log
+/backend/laravel/bootstrap/cache/*.php
+/frontend/quasar/node_modules/
+/frontend/quasar/dist/
+/frontend/quasar/.quasar/
+/public-site/forms/leads/
+.env
+.DS_Store
+*.log
+
+# Local dependencies, secrets and generated artifacts
+/node_modules/
+/deploy_backups/
+/portfolio-screenshots/
+.env.*
+!.env.example
+!.env.*.example
+*.sqlite-shm
+*.sqlite-wal

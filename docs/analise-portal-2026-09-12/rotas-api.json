@@ -1,0 +1,4122 @@
+[
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/announcements",
+    "name": "announcements.index",
+    "action": "App\\Http\\Controllers\\Api\\AnnouncementController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte,financeiro,funcionario,rh,comercial,customer_success,compliance"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/announcements",
+    "name": "announcements.store",
+    "action": "App\\Http\\Controllers\\Api\\AnnouncementController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte,financeiro,funcionario,rh,comercial,customer_success,compliance"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/announcements/{announcement}",
+    "name": "announcements.update",
+    "action": "App\\Http\\Controllers\\Api\\AnnouncementController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte,financeiro,funcionario,rh,comercial,customer_success,compliance"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/announcements/{announcement}",
+    "name": "announcements.destroy",
+    "action": "App\\Http\\Controllers\\Api\\AnnouncementController@destroy",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte,financeiro,funcionario,rh,comercial,customer_success,compliance"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/appointments",
+    "name": "appointments.index",
+    "action": "App\\Http\\Controllers\\Api\\AppointmentController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/appointments",
+    "name": "appointments.store",
+    "action": "App\\Http\\Controllers\\Api\\AppointmentController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/appointments/{appointment}",
+    "name": "appointments.show",
+    "action": "App\\Http\\Controllers\\Api\\AppointmentController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/appointments/{appointment}",
+    "name": "appointments.update",
+    "action": "App\\Http\\Controllers\\Api\\AppointmentController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/appointments/{appointment}",
+    "name": "appointments.destroy",
+    "action": "App\\Http\\Controllers\\Api\\AppointmentController@destroy",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/audit-logs",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\AuditLogController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,super_admin,compliance"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/auth/forgot-password",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\AuthController@forgotPassword",
+    "middleware": [
+      "api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/auth/login",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\AuthController@login",
+    "middleware": [
+      "api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/auth/logout",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\AuthController@logout",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/auth/me",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\AuthController@me",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/auth/reset-password",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\AuthController@resetPassword",
+    "middleware": [
+      "api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/automation-logs",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\AutomationLogController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/automation-rules",
+    "name": "automation-rules.index",
+    "action": "App\\Http\\Controllers\\Api\\AutomationRuleController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/automation-rules",
+    "name": "automation-rules.store",
+    "action": "App\\Http\\Controllers\\Api\\AutomationRuleController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/automation-rules/{automation_rule}",
+    "name": "automation-rules.show",
+    "action": "App\\Http\\Controllers\\Api\\AutomationRuleController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/automation-rules/{automation_rule}",
+    "name": "automation-rules.update",
+    "action": "App\\Http\\Controllers\\Api\\AutomationRuleController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/automation-rules/{automation_rule}",
+    "name": "automation-rules.destroy",
+    "action": "App\\Http\\Controllers\\Api\\AutomationRuleController@destroy",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/backups",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\BackupController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/backups/run",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\BackupController@run",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/backups/{backup}/download",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\BackupController@download",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/business-intelligence",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\BusinessIntelligenceController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/cash-flows",
+    "name": "cash-flows.index",
+    "action": "App\\Http\\Controllers\\Api\\CashFlowController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/cash-flows",
+    "name": "cash-flows.store",
+    "action": "App\\Http\\Controllers\\Api\\CashFlowController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/cash-flows/{cash_flow}",
+    "name": "cash-flows.show",
+    "action": "App\\Http\\Controllers\\Api\\CashFlowController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/cash-flows/{cash_flow}",
+    "name": "cash-flows.update",
+    "action": "App\\Http\\Controllers\\Api\\CashFlowController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/client-equipments",
+    "name": "client-equipments.index",
+    "action": "App\\Http\\Controllers\\Api\\ClientEquipmentController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/client-equipments",
+    "name": "client-equipments.store",
+    "action": "App\\Http\\Controllers\\Api\\ClientEquipmentController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/client-equipments/{client_equipment}",
+    "name": "client-equipments.show",
+    "action": "App\\Http\\Controllers\\Api\\ClientEquipmentController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/client-equipments/{client_equipment}",
+    "name": "client-equipments.update",
+    "action": "App\\Http\\Controllers\\Api\\ClientEquipmentController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/client-equipments/{client_equipment}",
+    "name": "client-equipments.destroy",
+    "action": "App\\Http\\Controllers\\Api\\ClientEquipmentController@destroy",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/client-messages",
+    "name": "client-messages.index",
+    "action": "App\\Http\\Controllers\\Api\\ClientMessageController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/client-messages",
+    "name": "client-messages.store",
+    "action": "App\\Http\\Controllers\\Api\\ClientMessageController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/client-messages/{client_message}",
+    "name": "client-messages.show",
+    "action": "App\\Http\\Controllers\\Api\\ClientMessageController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/client-messages/{client_message}",
+    "name": "client-messages.update",
+    "action": "App\\Http\\Controllers\\Api\\ClientMessageController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/client-pipeline",
+    "name": "client-pipeline.index",
+    "action": "App\\Http\\Controllers\\Api\\ClientPipelineController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/client-pipeline",
+    "name": "client-pipeline.store",
+    "action": "App\\Http\\Controllers\\Api\\ClientPipelineController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/client-pipeline/{client_pipeline}",
+    "name": "client-pipeline.show",
+    "action": "App\\Http\\Controllers\\Api\\ClientPipelineController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/client-pipeline/{client_pipeline}",
+    "name": "client-pipeline.update",
+    "action": "App\\Http\\Controllers\\Api\\ClientPipelineController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/client-pipeline/{client_pipeline}",
+    "name": "client-pipeline.destroy",
+    "action": "App\\Http\\Controllers\\Api\\ClientPipelineController@destroy",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/clients",
+    "name": "clients.index",
+    "action": "App\\Http\\Controllers\\Api\\ClientController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,comercial,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/clients",
+    "name": "clients.store",
+    "action": "App\\Http\\Controllers\\Api\\ClientController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,comercial,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/clients/{client}",
+    "name": "clients.show",
+    "action": "App\\Http\\Controllers\\Api\\ClientController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,comercial,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/clients/{client}",
+    "name": "clients.update",
+    "action": "App\\Http\\Controllers\\Api\\ClientController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,comercial,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/clients/{client}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ClientController@destroy",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/clients/{client}/activities",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ClientActivityController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,financeiro,comercial,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/clients/{client}/activities",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ClientActivityController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte,financeiro,comercial,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/commissions",
+    "name": "commissions.index",
+    "action": "App\\Http\\Controllers\\Api\\CommissionController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/commissions",
+    "name": "commissions.store",
+    "action": "App\\Http\\Controllers\\Api\\CommissionController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/commissions/{commission}",
+    "name": "commissions.show",
+    "action": "App\\Http\\Controllers\\Api\\CommissionController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/commissions/{commission}",
+    "name": "commissions.update",
+    "action": "App\\Http\\Controllers\\Api\\CommissionController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/commissions/{commission}/approve",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\CommissionController@approve",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/commissions/{commission}/mark-paid",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\CommissionController@markPaid",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/contracts",
+    "name": "contracts.index",
+    "action": "App\\Http\\Controllers\\Api\\ContractController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,financeiro,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/contracts",
+    "name": "contracts.store",
+    "action": "App\\Http\\Controllers\\Api\\ContractController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,financeiro,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/contracts/{contract}",
+    "name": "contracts.show",
+    "action": "App\\Http\\Controllers\\Api\\ContractController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,financeiro,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/contracts/{contract}",
+    "name": "contracts.update",
+    "action": "App\\Http\\Controllers\\Api\\ContractController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,financeiro,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/contracts/{contract}",
+    "name": "contracts.destroy",
+    "action": "App\\Http\\Controllers\\Api\\ContractController@destroy",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,financeiro,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/contracts/{contract}/accept",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ContractController@accept",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/contracts/{contract}/pdf",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PdfGenerationController@contract",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/contracts/{contract}/renew",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ContractController@renew",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/contracts/{contract}/send-email",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\EmailSendController@contract",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/cost-centers",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\FinancialReferenceController@costCenters",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/cost-centers",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\FinancialReferenceController@storeCostCenter",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/dashboard",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\DashboardController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/digital-acceptances",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\DigitalAcceptanceController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/document-templates",
+    "name": "document-templates.index",
+    "action": "App\\Http\\Controllers\\Api\\DocumentTemplateController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,compliance"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/document-templates",
+    "name": "document-templates.store",
+    "action": "App\\Http\\Controllers\\Api\\DocumentTemplateController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,compliance"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/document-templates/{document_template}",
+    "name": "document-templates.show",
+    "action": "App\\Http\\Controllers\\Api\\DocumentTemplateController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,compliance"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/document-templates/{document_template}",
+    "name": "document-templates.update",
+    "action": "App\\Http\\Controllers\\Api\\DocumentTemplateController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,compliance"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/document-templates/{document_template}",
+    "name": "document-templates.destroy",
+    "action": "App\\Http\\Controllers\\Api\\DocumentTemplateController@destroy",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,compliance"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/documents",
+    "name": "documents.index",
+    "action": "App\\Http\\Controllers\\Api\\DocumentController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,financeiro,funcionario,customer_success,compliance"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/documents",
+    "name": "documents.store",
+    "action": "App\\Http\\Controllers\\Api\\DocumentController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,financeiro,funcionario,customer_success,compliance"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/documents/{document}",
+    "name": "documents.show",
+    "action": "App\\Http\\Controllers\\Api\\DocumentController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,financeiro,funcionario,customer_success,compliance"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/documents/{document}",
+    "name": "documents.destroy",
+    "action": "App\\Http\\Controllers\\Api\\DocumentController@destroy",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,financeiro,funcionario,customer_success,compliance"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/documents/{document}/download",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\DocumentController@download",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,financeiro,funcionario,customer_success,compliance"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/dre",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\DreController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/email-logs",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\EmailSendController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/employee-benefits",
+    "name": "employee-benefits.index",
+    "action": "App\\Http\\Controllers\\Api\\EmployeeBenefitController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/employee-benefits",
+    "name": "employee-benefits.store",
+    "action": "App\\Http\\Controllers\\Api\\EmployeeBenefitController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/employee-benefits/{employee_benefit}",
+    "name": "employee-benefits.update",
+    "action": "App\\Http\\Controllers\\Api\\EmployeeBenefitController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/employee-documents",
+    "name": "employee-documents.index",
+    "action": "App\\Http\\Controllers\\Api\\EmployeeDocumentController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/employee-documents",
+    "name": "employee-documents.store",
+    "action": "App\\Http\\Controllers\\Api\\EmployeeDocumentController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/employee-offboardings",
+    "name": "employee-offboardings.index",
+    "action": "App\\Http\\Controllers\\Api\\EmployeeOffboardingController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/employee-offboardings",
+    "name": "employee-offboardings.store",
+    "action": "App\\Http\\Controllers\\Api\\EmployeeOffboardingController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/employee-onboardings",
+    "name": "employee-onboardings.index",
+    "action": "App\\Http\\Controllers\\Api\\EmployeeOnboardingController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/employee-onboardings",
+    "name": "employee-onboardings.store",
+    "action": "App\\Http\\Controllers\\Api\\EmployeeOnboardingController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/employee-tasks",
+    "name": "employee-tasks.index",
+    "action": "App\\Http\\Controllers\\Api\\EmployeeTaskController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/employee-tasks",
+    "name": "employee-tasks.store",
+    "action": "App\\Http\\Controllers\\Api\\EmployeeTaskController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/employee-tasks/{employee_task}",
+    "name": "employee-tasks.show",
+    "action": "App\\Http\\Controllers\\Api\\EmployeeTaskController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/employee-tasks/{employee_task}",
+    "name": "employee-tasks.update",
+    "action": "App\\Http\\Controllers\\Api\\EmployeeTaskController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/employee-tasks/{id}/attachments",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\EmployeeTaskAttachmentController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/employee-tasks/{id}/comments",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\EmployeeTaskCommentController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/employees",
+    "name": "employees.index",
+    "action": "App\\Http\\Controllers\\Api\\EmployeeController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/employees",
+    "name": "employees.store",
+    "action": "App\\Http\\Controllers\\Api\\EmployeeController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/employees/{employee}",
+    "name": "employees.show",
+    "action": "App\\Http\\Controllers\\Api\\EmployeeController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/employees/{employee}",
+    "name": "employees.update",
+    "action": "App\\Http\\Controllers\\Api\\EmployeeController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/employees/{employee}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\EmployeeController@destroy",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/expenses",
+    "name": "expenses.index",
+    "action": "App\\Http\\Controllers\\Api\\ExpenseController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/expenses",
+    "name": "expenses.store",
+    "action": "App\\Http\\Controllers\\Api\\ExpenseController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/expenses/{expense}",
+    "name": "expenses.show",
+    "action": "App\\Http\\Controllers\\Api\\ExpenseController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/expenses/{expense}",
+    "name": "expenses.update",
+    "action": "App\\Http\\Controllers\\Api\\ExpenseController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/expenses/{expense}/mark-paid",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ExpenseController@markPaid",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/financial-categories",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\FinancialReferenceController@categories",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/financial-categories",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\FinancialReferenceController@storeCategory",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/financial-histories",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\FinancialHistoryController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/generated-documents/{generatedDocument}/download",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PdfGenerationController@download",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,financeiro,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/goals",
+    "name": "goals.index",
+    "action": "App\\Http\\Controllers\\Api\\GoalController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro,funcionario,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/goals",
+    "name": "goals.store",
+    "action": "App\\Http\\Controllers\\Api\\GoalController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro,funcionario,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/goals/{goal}",
+    "name": "goals.show",
+    "action": "App\\Http\\Controllers\\Api\\GoalController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro,funcionario,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/goals/{goal}",
+    "name": "goals.update",
+    "action": "App\\Http\\Controllers\\Api\\GoalController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro,funcionario,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/hr-dashboard",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\HrDashboardController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/internal-notes",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\InternalNoteController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte,financeiro,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/internal-notes",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\InternalNoteController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte,financeiro,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/invoices",
+    "name": "invoices.index",
+    "action": "App\\Http\\Controllers\\Api\\InvoiceController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/invoices",
+    "name": "invoices.store",
+    "action": "App\\Http\\Controllers\\Api\\InvoiceController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/invoices/generate-recurring",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\InvoiceController@generateRecurring",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/invoices/{invoice}",
+    "name": "invoices.show",
+    "action": "App\\Http\\Controllers\\Api\\InvoiceController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/invoices/{invoice}",
+    "name": "invoices.update",
+    "action": "App\\Http\\Controllers\\Api\\InvoiceController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/invoices/{invoice}/cancel",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\InvoiceController@cancel",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/invoices/{invoice}/mark-as-paid",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\InvoiceController@markAsPaid",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/invoices/{invoice}/pdf",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PdfGenerationController@invoice",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/invoices/{invoice}/send-email",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\EmailSendController@invoice",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/job-applications",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\JobApplicationController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/job-applications/{jobApplication}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\JobApplicationController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT",
+    "uri": "api/job-applications/{jobApplication}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\JobApplicationController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/job-applications/{jobApplication}/download-resume",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\JobApplicationController@downloadResume",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/knowledge-base-articles",
+    "name": "knowledge-base-articles.index",
+    "action": "App\\Http\\Controllers\\Api\\KnowledgeBaseArticleController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,financeiro,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/knowledge-base-articles",
+    "name": "knowledge-base-articles.store",
+    "action": "App\\Http\\Controllers\\Api\\KnowledgeBaseArticleController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,financeiro,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/knowledge-base-articles/{knowledgeBaseArticle}/tickets/{supportTicket}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\KnowledgeBaseArticleController@attachTicket",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/knowledge-base-articles/{knowledge_base_article}",
+    "name": "knowledge-base-articles.show",
+    "action": "App\\Http\\Controllers\\Api\\KnowledgeBaseArticleController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,financeiro,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/knowledge-base-articles/{knowledge_base_article}",
+    "name": "knowledge-base-articles.update",
+    "action": "App\\Http\\Controllers\\Api\\KnowledgeBaseArticleController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,financeiro,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/knowledge-base-articles/{knowledge_base_article}",
+    "name": "knowledge-base-articles.destroy",
+    "action": "App\\Http\\Controllers\\Api\\KnowledgeBaseArticleController@destroy",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,financeiro,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/leads",
+    "name": "leads.index",
+    "action": "App\\Http\\Controllers\\Api\\LeadController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/leads",
+    "name": "leads.store",
+    "action": "App\\Http\\Controllers\\Api\\LeadController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/leads/{lead}",
+    "name": "leads.show",
+    "action": "App\\Http\\Controllers\\Api\\LeadController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/leads/{lead}",
+    "name": "leads.update",
+    "action": "App\\Http\\Controllers\\Api\\LeadController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/leads/{lead}/convert-client",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\LeadController@convertClient",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/leads/{lead}/proposal",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\LeadController@createProposal",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/maintenance/clear-cache",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\MaintenanceController@clearCache",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/maintenance/logs",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\MaintenanceController@logs",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/maintenance/run-backup",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\MaintenanceController@runBackup",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/maintenance/status",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\MaintenanceController@status",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/notifications",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\NotificationController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/notifications/read-all",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\NotificationController@readAll",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/notifications/unread-count",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\NotificationController@unreadCount",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/notifications/{notification}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\NotificationController@destroy",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/notifications/{notification}/read",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\NotificationController@read",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/payment-methods",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\FinancialReferenceController@paymentMethods",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/payment-methods",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\FinancialReferenceController@storePaymentMethod",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/payments",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PaymentController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/payments",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PaymentController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/payrolls",
+    "name": "payrolls.index",
+    "action": "App\\Http\\Controllers\\Api\\PayrollController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro,funcionario,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/payrolls",
+    "name": "payrolls.store",
+    "action": "App\\Http\\Controllers\\Api\\PayrollController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro,funcionario,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/payrolls/{payroll}",
+    "name": "payrolls.update",
+    "action": "App\\Http\\Controllers\\Api\\PayrollController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro,funcionario,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/payrolls/{payroll}/approve",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PayrollController@approve",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/payrolls/{payroll}/mark-paid",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PayrollController@markPaid",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/permissions",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PermissionController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/permissions",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PermissionController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT",
+    "uri": "api/permissions/{permission}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PermissionController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/privacy-requests",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PrivacyRequestController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/privacy-requests",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PrivacyRequestController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT",
+    "uri": "api/privacy-requests/{privacyRequest}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PrivacyRequestController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,super_admin,compliance"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/privacy-requests/{privacyRequest}/export",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PrivacyRequestController@export",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/productivity-dashboard",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ProductivityDashboardController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/profile",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ProfileController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT",
+    "uri": "api/profile",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ProfileController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/profile/change-password",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ProfileController@changePassword",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/proposals",
+    "name": "proposals.index",
+    "action": "App\\Http\\Controllers\\Api\\ProposalController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/proposals",
+    "name": "proposals.store",
+    "action": "App\\Http\\Controllers\\Api\\ProposalController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/proposals/{proposal}",
+    "name": "proposals.show",
+    "action": "App\\Http\\Controllers\\Api\\ProposalController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/proposals/{proposal}",
+    "name": "proposals.update",
+    "action": "App\\Http\\Controllers\\Api\\ProposalController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/proposals/{proposal}",
+    "name": "proposals.destroy",
+    "action": "App\\Http\\Controllers\\Api\\ProposalController@destroy",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/proposals/{proposal}/approve",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ProposalController@approve",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/proposals/{proposal}/download",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ProposalController@download",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/proposals/{proposal}/pdf",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PdfGenerationController@proposal",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/proposals/{proposal}/reject",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ProposalController@reject",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/proposals/{proposal}/send-email",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\EmailSendController@proposal",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/public-support-requests",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PublicSupportRequestController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/public-support-requests/{publicSupportRequest}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PublicSupportRequestController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT",
+    "uri": "api/public-support-requests/{publicSupportRequest}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PublicSupportRequestController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/public-support-requests/{publicSupportRequest}/convert-ticket",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PublicSupportRequestController@convertTicket",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/public/contact",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PublicFormController@contact",
+    "middleware": [
+      "api",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/public/job-application",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PublicFormController@jobApplication",
+    "middleware": [
+      "api",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/public/plans",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PublicPlanController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/public/quote-request",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PublicFormController@quoteRequest",
+    "middleware": [
+      "api",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/public/support-request",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PublicFormController@supportRequest",
+    "middleware": [
+      "api",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/public/tenant-registration",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\TenantRegistrationController@publicStore",
+    "middleware": [
+      "api",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT",
+    "uri": "api/quote-items/{quoteItem}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\QuoteItemController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/quote-items/{quoteItem}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\QuoteItemController@destroy",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/quotes",
+    "name": "quotes.index",
+    "action": "App\\Http\\Controllers\\Api\\QuoteController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/quotes",
+    "name": "quotes.store",
+    "action": "App\\Http\\Controllers\\Api\\QuoteController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/quotes/{quote}",
+    "name": "quotes.show",
+    "action": "App\\Http\\Controllers\\Api\\QuoteController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/quotes/{quote}",
+    "name": "quotes.update",
+    "action": "App\\Http\\Controllers\\Api\\QuoteController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/quotes/{quote}/approve",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\QuoteController@approve",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/quotes/{quote}/items",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\QuoteItemController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/quotes/{quote}/pdf",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PdfGenerationController@quote",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/quotes/{quote}/reject",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\QuoteController@reject",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/quotes/{quote}/send",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\QuoteController@send",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/quotes/{quote}/send-email",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\EmailSendController@quote",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,comercial"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/recurring-services",
+    "name": "recurring-services.index",
+    "action": "App\\Http\\Controllers\\Api\\RecurringServiceController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/recurring-services",
+    "name": "recurring-services.store",
+    "action": "App\\Http\\Controllers\\Api\\RecurringServiceController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/recurring-services/{recurring_service}",
+    "name": "recurring-services.show",
+    "action": "App\\Http\\Controllers\\Api\\RecurringServiceController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/recurring-services/{recurring_service}",
+    "name": "recurring-services.update",
+    "action": "App\\Http\\Controllers\\Api\\RecurringServiceController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/recurring-services/{recurring_service}",
+    "name": "recurring-services.destroy",
+    "action": "App\\Http\\Controllers\\Api\\RecurringServiceController@destroy",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/reminder-logs",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ReminderController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/reminders/run",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ReminderController@run",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/reports",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\DashboardController@reports",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/reports/clients",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ReportExportController@clients",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/reports/contracts",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ReportExportController@contracts",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/reports/invoices",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ReportExportController@invoices",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/reports/job-applications",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ReportExportController@jobApplications",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/reports/leads",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ReportExportController@leads",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/reports/logs",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ReportExportController@logs",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/reports/operational/appointments",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\OperationalReportController@appointments",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/reports/operational/equipments",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\OperationalReportController@equipments",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/reports/operational/service-orders",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\OperationalReportController@serviceOrders",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/reports/operational/stock",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\OperationalReportController@stock",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/reports/payments",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ReportExportController@payments",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/reports/public-support-requests",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ReportExportController@publicSupportRequests",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/reports/quotes",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ReportExportController@quotes",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/reports/services",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ReportExportController@services",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/reports/tasks",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ReportExportController@tasks",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/reports/tickets",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ReportExportController@tickets",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/security-events",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\SecurityEventController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,super_admin,compliance"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/security-events/export",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\SecurityEventController@export",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/service-orders",
+    "name": "service-orders.index",
+    "action": "App\\Http\\Controllers\\Api\\ServiceOrderController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,funcionario,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/service-orders",
+    "name": "service-orders.store",
+    "action": "App\\Http\\Controllers\\Api\\ServiceOrderController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,funcionario,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/service-orders/{serviceOrder}/finish",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ServiceOrderController@finish",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/service-orders/{serviceOrder}/items",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ServiceOrderController@addItem",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/service-orders/{serviceOrder}/pdf",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\PdfGenerationController@serviceOrder",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,funcionario,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/service-orders/{serviceOrder}/send-email",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\EmailSendController@serviceOrder",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/service-orders/{serviceOrder}/start",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\ServiceOrderController@start",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/service-orders/{service_order}",
+    "name": "service-orders.show",
+    "action": "App\\Http\\Controllers\\Api\\ServiceOrderController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,funcionario,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/service-orders/{service_order}",
+    "name": "service-orders.update",
+    "action": "App\\Http\\Controllers\\Api\\ServiceOrderController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,funcionario,financeiro"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/service-projects",
+    "name": "service-projects.index",
+    "action": "App\\Http\\Controllers\\Api\\ServiceProjectController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,funcionario,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/service-projects",
+    "name": "service-projects.store",
+    "action": "App\\Http\\Controllers\\Api\\ServiceProjectController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,funcionario,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/service-projects/{service_project}",
+    "name": "service-projects.show",
+    "action": "App\\Http\\Controllers\\Api\\ServiceProjectController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,funcionario,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/service-projects/{service_project}",
+    "name": "service-projects.update",
+    "action": "App\\Http\\Controllers\\Api\\ServiceProjectController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,funcionario,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/service-projects/{service_project}",
+    "name": "service-projects.destroy",
+    "action": "App\\Http\\Controllers\\Api\\ServiceProjectController@destroy",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,funcionario,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/service-ratings",
+    "name": "service-ratings.index",
+    "action": "App\\Http\\Controllers\\Api\\ServiceRatingController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/service-ratings",
+    "name": "service-ratings.store",
+    "action": "App\\Http\\Controllers\\Api\\ServiceRatingController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/settings",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\SettingsController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT",
+    "uri": "api/settings",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\SettingsController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/settings/company",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\SettingsController@company",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/settings/company",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\SettingsController@updateCompany",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/settings/test-email",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\SettingsController@testEmail",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/stock-items",
+    "name": "stock-items.index",
+    "action": "App\\Http\\Controllers\\Api\\StockItemController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/stock-items",
+    "name": "stock-items.store",
+    "action": "App\\Http\\Controllers\\Api\\StockItemController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/stock-items/{stock_item}",
+    "name": "stock-items.show",
+    "action": "App\\Http\\Controllers\\Api\\StockItemController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/stock-items/{stock_item}",
+    "name": "stock-items.update",
+    "action": "App\\Http\\Controllers\\Api\\StockItemController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/stock-items/{stock_item}",
+    "name": "stock-items.destroy",
+    "action": "App\\Http\\Controllers\\Api\\StockItemController@destroy",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/stock-movements",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\StockMovementController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte,funcionario"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/stock-movements",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\StockMovementController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/superadmin/checkout-sessions/{checkoutSession}/mark-paid",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\TenantRegistrationController@markCheckoutPaid",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/superadmin/global-settings",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\GlobalSettingController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/superadmin/global-settings",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\GlobalSettingController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/superadmin/plans",
+    "name": "plans.index",
+    "action": "App\\Http\\Controllers\\Api\\PlanController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/superadmin/plans",
+    "name": "plans.store",
+    "action": "App\\Http\\Controllers\\Api\\PlanController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/superadmin/plans/{plan}",
+    "name": "plans.update",
+    "action": "App\\Http\\Controllers\\Api\\PlanController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/superadmin/saas-payments",
+    "name": "saas-payments.index",
+    "action": "App\\Http\\Controllers\\Api\\SaasPaymentController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/superadmin/saas-payments",
+    "name": "saas-payments.store",
+    "action": "App\\Http\\Controllers\\Api\\SaasPaymentController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/superadmin/saas-payments/{saas_payment}",
+    "name": "saas-payments.update",
+    "action": "App\\Http\\Controllers\\Api\\SaasPaymentController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/superadmin/subscriptions",
+    "name": "subscriptions.index",
+    "action": "App\\Http\\Controllers\\Api\\SubscriptionController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/superadmin/subscriptions",
+    "name": "subscriptions.store",
+    "action": "App\\Http\\Controllers\\Api\\SubscriptionController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/superadmin/subscriptions/{subscription}",
+    "name": "subscriptions.update",
+    "action": "App\\Http\\Controllers\\Api\\SubscriptionController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/superadmin/tenant-registrations",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\TenantRegistrationController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/superadmin/tenant-registrations/{tenantRegistration}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\TenantRegistrationController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/superadmin/tenant-registrations/{tenantRegistration}/approve",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\TenantRegistrationController@approve",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/superadmin/tenant-registrations/{tenantRegistration}/create-checkout",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\TenantRegistrationController@createCheckout",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/superadmin/tenant-registrations/{tenantRegistration}/reject",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\TenantRegistrationController@reject",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/support-queue",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\SupportQueueController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/support-queue/{supportQueue}/finish",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\SupportQueueController@finish",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/support-queue/{supportQueue}/start",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\SupportQueueController@start",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/support-slas",
+    "name": "support-slas.index",
+    "action": "App\\Http\\Controllers\\Api\\SupportSlaController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/support-slas",
+    "name": "support-slas.store",
+    "action": "App\\Http\\Controllers\\Api\\SupportSlaController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/support-slas/{support_sla}",
+    "name": "support-slas.show",
+    "action": "App\\Http\\Controllers\\Api\\SupportSlaController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/support-slas/{support_sla}",
+    "name": "support-slas.update",
+    "action": "App\\Http\\Controllers\\Api\\SupportSlaController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/support-slas/{support_sla}",
+    "name": "support-slas.destroy",
+    "action": "App\\Http\\Controllers\\Api\\SupportSlaController@destroy",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/support-ticket-attachments/{attachment}/download",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\SupportTicketController@downloadAttachment",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,funcionario,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/support-tickets",
+    "name": "support-tickets.index",
+    "action": "App\\Http\\Controllers\\Api\\SupportTicketController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,funcionario,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/support-tickets",
+    "name": "support-tickets.store",
+    "action": "App\\Http\\Controllers\\Api\\SupportTicketController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,funcionario,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/support-tickets/{supportTicket}/attachments",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\SupportTicketController@addAttachment",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,funcionario,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/support-tickets/{supportTicket}/messages",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\SupportTicketController@addMessage",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,funcionario,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/support-tickets/{support_ticket}",
+    "name": "support-tickets.show",
+    "action": "App\\Http\\Controllers\\Api\\SupportTicketController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,funcionario,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/support-tickets/{support_ticket}",
+    "name": "support-tickets.update",
+    "action": "App\\Http\\Controllers\\Api\\SupportTicketController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,cliente,suporte,funcionario,customer_success"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/system/health",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\SystemHealthController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/tenants",
+    "name": "tenants.index",
+    "action": "App\\Http\\Controllers\\Api\\TenantController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/tenants",
+    "name": "tenants.store",
+    "action": "App\\Http\\Controllers\\Api\\TenantController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/tenants/{tenant}",
+    "name": "tenants.update",
+    "action": "App\\Http\\Controllers\\Api\\TenantController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/time-entries",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\TimeEntryController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/time-entries",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\TimeEntryController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/user-consents",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\UserConsentController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/user-consents/accept",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\UserConsentController@accept",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/user-consents/revoke",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\UserConsentController@revoke",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/user-sessions",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\UserSessionController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/user-sessions/{userSession}/revoke",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\UserSessionController@revoke",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/users",
+    "name": "users.index",
+    "action": "App\\Http\\Controllers\\Api\\UserController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/users",
+    "name": "users.store",
+    "action": "App\\Http\\Controllers\\Api\\UserController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/users/{user}",
+    "name": "users.show",
+    "action": "App\\Http\\Controllers\\Api\\UserController@show",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/users/{user}",
+    "name": "users.update",
+    "action": "App\\Http\\Controllers\\Api\\UserController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/users/{user}",
+    "name": "users.destroy",
+    "action": "App\\Http\\Controllers\\Api\\UserController@destroy",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/users/{user}/block",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\UserController@block",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/users/{user}/reset-password",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\UserController@resetPassword",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PATCH",
+    "uri": "api/users/{user}/status",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\UserController@changeStatus",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/users/{user}/unblock",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\UserController@unblock",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,super_admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/vacations",
+    "name": "vacations.index",
+    "action": "App\\Http\\Controllers\\Api\\VacationController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/vacations",
+    "name": "vacations.store",
+    "action": "App\\Http\\Controllers\\Api\\VacationController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/vacations/{vacation}",
+    "name": "vacations.update",
+    "action": "App\\Http\\Controllers\\Api\\VacationController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/vacations/{vacation}/approve",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\VacationController@approve",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/vacations/{vacation}/reject",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\VacationController@reject",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/whatsapp-messages",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\WhatsappMessageController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/whatsapp-messages/send",
+    "name": null,
+    "action": "App\\Http\\Controllers\\Api\\WhatsappMessageController@send",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,financeiro,suporte"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/work-shifts",
+    "name": "work-shifts.index",
+    "action": "App\\Http\\Controllers\\Api\\WorkShiftController@index",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/work-shifts",
+    "name": "work-shifts.store",
+    "action": "App\\Http\\Controllers\\Api\\WorkShiftController@store",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario,rh"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT|PATCH",
+    "uri": "api/work-shifts/{work_shift}",
+    "name": "work-shifts.update",
+    "action": "App\\Http\\Controllers\\Api\\WorkShiftController@update",
+    "middleware": [
+      "api",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureUserHasRole:admin,funcionario,rh"
+    ],
+    "path": null
+  }
+]
