@@ -2,12 +2,12 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Model;
 
-#[Guarded([])]
 class AutomationRule extends Model
 {
+    protected $guarded = [];
+
     protected function casts(): array
     {
         return [

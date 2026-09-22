@@ -2,12 +2,12 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Model;
 
-#[Guarded([])]
 class Payroll extends Model
 {
+    protected $guarded = [];
+
     use \App\Models\Concerns\BelongsToTenant;
     protected $appends = ['is_official'];
 
