@@ -78,16 +78,16 @@ class Reports
         $assisted = "(SELECT COUNT(*) FROM site_analytics_events c WHERE c.session_id = e.session_id AND c.id > e.id AND c.event_type IN ('contact_submit','quote_submit','support_submit') AND c.occurred_at <= ?)";
         $ctas = (clone $q)->where('e.event_type', 'cta_click')->select('e.cta_id', 'e.path')
             ->selectRaw("COUNT(*) as clicks, COUNT(DISTINCT CASE WHEN $assisted > 0 THEN e.session_id END) as assisted_sessions", [$filters['to'].' 23:59:59'])
-            ->groupBy('e.cta_id', 'e.path')->orderByDesc('clicks')->limit(100)->get();
+            ->groupBy('e.cta_id', 'e.path')->orderByDesc('clicks')->limit(100)->get()->all();
         $searches = (clone $q)->where('e.event_type', 'search')->whereNotNull('e.search_term')->select('e.search_term')
             ->selectRaw("COUNT(*) as searches, SUM(CASE WHEN e.results_count = 0 THEN 1 ELSE 0 END) as no_results, SUM(e.results_count) as results,
                 COUNT(DISTINCT CASE WHEN $assisted > 0 THEN e.session_id END) as assisted_sessions", [$filters['to'].' 23:59:59'])
-            ->groupBy('e.search_term')->orderByDesc('searches')->limit(100)->get();
+            ->groupBy('e.search_term')->orderByDesc('searches')->limit(100)->get()->all();
         $eligible = (clone $q)->select('e.session_id')->distinct();
         $exits = DB::table('site_analytics_sessions')->whereIn('id', $eligible)
             ->where('last_activity_at', '<', now()->subMinutes(config('site_analytics.session_timeout')))
             ->whereBetween('last_activity_at', [$filters['from'].' 00:00:00', $filters['to'].' 23:59:59'])
-            ->select('exit_page')->selectRaw('COUNT(*) as sessions')->groupBy('exit_page')->orderByDesc('sessions')->limit(100)->get();
+            ->select('exit_page')->selectRaw('COUNT(*) as sessions')->groupBy('exit_page')->orderByDesc('sessions')->limit(100)->get()->all();
         $funnel = $this->funnel($filters);
         $journeys = $this->journeys($filters);
         $conversion_journeys = $this->journeys($filters, true);
@@ -100,9 +100,9 @@ class Reports
         if (($campaign->conversions ?? 0) >= 3) $insights[] = 'Campanha '.$campaign->utm_campaign.' gerou '.$campaign->conversions.' conversões confirmadas.';
         $bestService = collect($services)->filter(fn ($s) => $s->sessions >= 10 && $s->converted_sessions >= 3)->sortByDesc('conversion_rate')->first();
         if ($bestService) $insights[] = $bestService->service_slug.' teve a maior taxa de conversão entre serviços com pelo menos 10 sessões: '.$bestService->conversion_rate.'%.';
-        $search = $searches->sortByDesc('no_results')->first();
+        $search = collect($searches)->sortByDesc('no_results')->first();
         if (($search->no_results ?? 0) >= 5) $insights[] = 'A busca por “'.$search->search_term.'” teve '.$search->no_results.' pesquisas sem resultado.';
-        $topSearch = $searches->first();
+        $topSearch = collect($searches)->first();
         if (($topSearch->searches ?? 0) >= 5) $insights[] = '“'.$topSearch->search_term.'” foi o termo mais pesquisado: '.$topSearch->searches.' buscas.';
         $quotePage = collect($pages)->sortByDesc('quotes')->first();
         $totalQuotes = collect($pages)->sum('quotes');
