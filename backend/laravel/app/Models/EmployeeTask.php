@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['tenant_id', 'employee_id', 'service_project_id', 'title', 'description', 'status', 'priority', 'due_date', 'started_at', 'completed_at', 'blocked_reason', 'reopened_count', 'created_by'])]
 class EmployeeTask extends Model
 {
+    protected $fillable = ['tenant_id', 'employee_id', 'service_project_id', 'title', 'description', 'status', 'priority', 'due_date', 'started_at', 'completed_at', 'blocked_reason', 'reopened_count', 'created_by'];
+
     use \App\Models\Concerns\BelongsToTenant;
     protected function casts(): array
     {

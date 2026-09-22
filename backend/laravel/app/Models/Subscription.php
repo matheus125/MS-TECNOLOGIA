@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['tenant_id', 'plan_id', 'status', 'started_at', 'ends_at', 'renewal_at', 'trial_ends_at', 'cancelled_at'])]
 class Subscription extends Model
 {
+    protected $fillable = ['tenant_id', 'plan_id', 'status', 'started_at', 'ends_at', 'renewal_at', 'trial_ends_at', 'cancelled_at'];
+
     use \App\Models\Concerns\BelongsToTenant;
     protected function casts(): array
     {

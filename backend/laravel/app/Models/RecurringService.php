@@ -2,14 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['tenant_id', 'client_id', 'service_project_id', 'description', 'monthly_value', 'billing_day', 'billing_frequency', 'billing_start_date', 'billing_end_date', 'next_billing_date', 'last_billed_at', 'auto_generate_invoice', 'status'])]
 class RecurringService extends Model
 {
+    protected $fillable = ['tenant_id', 'client_id', 'service_project_id', 'description', 'monthly_value', 'billing_day', 'billing_frequency', 'billing_start_date', 'billing_end_date', 'next_billing_date', 'last_billed_at', 'auto_generate_invoice', 'status'];
+
     use \App\Models\Concerns\BelongsToTenant;
     protected function casts(): array
     {

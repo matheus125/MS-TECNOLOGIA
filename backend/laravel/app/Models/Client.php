@@ -2,15 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
-#[Fillable(['tenant_id', 'user_id', 'name', 'document', 'phone', 'email', 'company_name', 'company_document', 'address', 'city', 'state', 'zip_code', 'status', 'origin'])]
 class Client extends Model
 {
+    protected $fillable = ['tenant_id', 'user_id', 'name', 'document', 'phone', 'email', 'company_name', 'company_document', 'address', 'city', 'state', 'zip_code', 'status', 'origin'];
+
     use \App\Models\Concerns\BelongsToTenant;
     public function user(): BelongsTo
     {

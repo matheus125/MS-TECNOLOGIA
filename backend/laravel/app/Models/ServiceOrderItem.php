@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['service_order_id', 'stock_item_id', 'quantity', 'unit_value', 'total_value'])]
 class ServiceOrderItem extends Model
 {
+    protected $fillable = ['service_order_id', 'stock_item_id', 'quantity', 'unit_value', 'total_value'];
+
     public function serviceOrder(): BelongsTo
     {
         return $this->belongsTo(ServiceOrder::class);

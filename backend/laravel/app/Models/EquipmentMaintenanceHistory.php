@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['equipment_id', 'service_order_id', 'ticket_id', 'performed_by', 'description', 'maintenance_type', 'performed_at'])]
 class EquipmentMaintenanceHistory extends Model
 {
+    protected $fillable = ['equipment_id', 'service_order_id', 'ticket_id', 'performed_by', 'description', 'maintenance_type', 'performed_at'];
+
     protected function casts(): array
     {
         return ['performed_at' => 'datetime'];

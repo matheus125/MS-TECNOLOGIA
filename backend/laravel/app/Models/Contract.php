@@ -2,14 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['tenant_id', 'client_id', 'service_project_id', 'title', 'contract_type', 'contract_number', 'start_date', 'end_date', 'value', 'periodicity', 'conditions', 'responsible_user_id', 'renewed_from_id', 'status', 'file_path', 'renewal_type', 'auto_renew', 'notice_days_before_expiration', 'cancellation_reason', 'cancelled_at', 'accepted_at'])]
 class Contract extends Model
 {
+    protected $fillable = ['tenant_id', 'client_id', 'service_project_id', 'title', 'contract_type', 'contract_number', 'start_date', 'end_date', 'value', 'periodicity', 'conditions', 'responsible_user_id', 'renewed_from_id', 'status', 'file_path', 'renewal_type', 'auto_renew', 'notice_days_before_expiration', 'cancellation_reason', 'cancelled_at', 'accepted_at'];
+
     use \App\Models\Concerns\BelongsToTenant;
     protected function casts(): array
     {

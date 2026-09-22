@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['client_id', 'user_id', 'type', 'title', 'description', 'related_type', 'related_id', 'created_at'])]
 class ClientActivity extends Model
 {
+    protected $fillable = ['client_id', 'user_id', 'type', 'title', 'description', 'related_type', 'related_id', 'created_at'];
+
     public $timestamps = false;
 
     protected function casts(): array

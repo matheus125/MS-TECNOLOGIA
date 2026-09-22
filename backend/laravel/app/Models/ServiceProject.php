@@ -2,15 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
-#[Fillable(['tenant_id', 'client_id', 'title', 'description', 'type', 'status', 'start_date', 'end_date', 'monthly_value', 'contract_value', 'responsible_employee_id'])]
 class ServiceProject extends Model
 {
+    protected $fillable = ['tenant_id', 'client_id', 'title', 'description', 'type', 'status', 'start_date', 'end_date', 'monthly_value', 'contract_value', 'responsible_employee_id'];
+
     use \App\Models\Concerns\BelongsToTenant;
     protected $table = 'services_projects';
 

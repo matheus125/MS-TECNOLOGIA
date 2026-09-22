@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Crypt;
 
-#[Fillable(['key', 'value', 'type', 'group', 'description'])]
 class SystemSetting extends Model
 {
+    protected $fillable = ['key', 'value', 'type', 'group', 'description'];
+
     public static function valueFor(string $key, mixed $default = null): mixed
     {
         $setting = null;

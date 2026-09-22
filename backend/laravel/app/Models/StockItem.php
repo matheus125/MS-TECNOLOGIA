@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['name', 'description', 'sku', 'category', 'unit', 'quantity', 'minimum_quantity', 'status'])]
 class StockItem extends Model
 {
+    protected $fillable = ['name', 'description', 'sku', 'category', 'unit', 'quantity', 'minimum_quantity', 'status'];
+
     use \App\Models\Concerns\BelongsToTenant;
     protected function casts(): array
     {

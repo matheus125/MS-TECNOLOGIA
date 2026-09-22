@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['tenant_id', 'type', 'status', 'file_path', 'file_size', 'checksum', 'validated_at', 'retention_until', 'message', 'started_at', 'finished_at', 'created_by'])]
 class BackupLog extends Model
 {
+    protected $fillable = ['tenant_id', 'type', 'status', 'file_path', 'file_size', 'checksum', 'validated_at', 'retention_until', 'message', 'started_at', 'finished_at', 'created_by'];
+
     use \App\Models\Concerns\BelongsToTenant;
     protected function casts(): array
     {

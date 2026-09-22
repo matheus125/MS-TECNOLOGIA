@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['invoice_id', 'payment_id', 'user_id', 'action', 'description', 'old_data', 'new_data', 'created_at'])]
 class FinancialHistory extends Model
 {
+    protected $fillable = ['invoice_id', 'payment_id', 'user_id', 'action', 'description', 'old_data', 'new_data', 'created_at'];
+
     public $timestamps = false;
 
     protected function casts(): array

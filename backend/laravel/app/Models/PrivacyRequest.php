@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['tenant_id', 'user_id', 'client_id', 'type', 'status', 'description', 'requested_at', 'completed_at', 'identity_verified_at', 'analysis_at', 'execution_at', 'validated_at', 'processed_by', 'data_map', 'evidence', 'retention_until'])]
 class PrivacyRequest extends Model
 {
+    protected $fillable = ['tenant_id', 'user_id', 'client_id', 'type', 'status', 'description', 'requested_at', 'completed_at', 'identity_verified_at', 'analysis_at', 'execution_at', 'validated_at', 'processed_by', 'data_map', 'evidence', 'retention_until'];
+
     use \App\Models\Concerns\BelongsToTenant;
     protected function casts(): array
     {

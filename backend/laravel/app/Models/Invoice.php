@@ -2,14 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['tenant_id', 'client_id', 'recurring_service_id', 'billing_reference', 'financial_category_id', 'cost_center_id', 'payment_method_id', 'number', 'description', 'origin', 'competence', 'amount', 'due_date', 'paid_at', 'status', 'payment_method'])]
 class Invoice extends Model
 {
+    protected $fillable = ['tenant_id', 'client_id', 'recurring_service_id', 'billing_reference', 'financial_category_id', 'cost_center_id', 'payment_method_id', 'number', 'description', 'origin', 'competence', 'amount', 'due_date', 'paid_at', 'status', 'payment_method'];
+
     use \App\Models\Concerns\BelongsToTenant;
 
     protected $appends = ['paid_amount', 'balance'];

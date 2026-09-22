@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['tenant_id', 'client_id', 'employee_id', 'ticket_id', 'service_order_id', 'service_project_id', 'title', 'description', 'type', 'modality', 'status', 'scheduled_at', 'ends_at', 'timezone', 'started_at', 'finished_at', 'location', 'cancellation_reason', 'rescheduled_from_id', 'created_by'])]
 class Appointment extends Model
 {
+    protected $fillable = ['tenant_id', 'client_id', 'employee_id', 'ticket_id', 'service_order_id', 'service_project_id', 'title', 'description', 'type', 'modality', 'status', 'scheduled_at', 'ends_at', 'timezone', 'started_at', 'finished_at', 'location', 'cancellation_reason', 'rescheduled_from_id', 'created_by'];
+
     use \App\Models\Concerns\BelongsToTenant;
     protected function casts(): array
     {

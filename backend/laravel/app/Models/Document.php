@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['tenant_id', 'client_id', 'uploaded_by', 'title', 'description', 'file_path', 'file_type', 'visibility', 'category', 'expires_at', 'related_type', 'related_id'])]
 class Document extends Model
 {
+    protected $fillable = ['tenant_id', 'client_id', 'uploaded_by', 'title', 'description', 'file_path', 'file_type', 'visibility', 'category', 'expires_at', 'related_type', 'related_id'];
+
     use \App\Models\Concerns\BelongsToTenant;
     protected function casts(): array
     {

@@ -2,14 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
-#[Fillable(['title', 'slug', 'content', 'category', 'visibility', 'status', 'created_by', 'published_at'])]
 class KnowledgeBaseArticle extends Model
 {
+    protected $fillable = ['title', 'slug', 'content', 'category', 'visibility', 'status', 'created_by', 'published_at'];
+
     use \App\Models\Concerns\BelongsToTenant;
     protected function casts(): array
     {

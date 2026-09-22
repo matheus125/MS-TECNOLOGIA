@@ -2,14 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['client_id', 'lead_id', 'quote_number', 'title', 'description', 'notes', 'subtotal', 'discount', 'tax', 'total', 'valid_until', 'status', 'created_by', 'approved_at', 'rejected_at'])]
 class Quote extends Model
 {
+    protected $fillable = ['client_id', 'lead_id', 'quote_number', 'title', 'description', 'notes', 'subtotal', 'discount', 'tax', 'total', 'valid_until', 'status', 'created_by', 'approved_at', 'rejected_at'];
+
     use \App\Models\Concerns\BelongsToTenant;
     protected function casts(): array
     {

@@ -2,14 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['tenant_id', 'client_id', 'lead_id', 'stage', 'source', 'estimated_value', 'probability', 'expected_close_date', 'responsible_user_id', 'notes', 'loss_reason', 'status'])]
 class ClientPipeline extends Model
 {
+    protected $fillable = ['tenant_id', 'client_id', 'lead_id', 'stage', 'source', 'estimated_value', 'probability', 'expected_close_date', 'responsible_user_id', 'notes', 'loss_reason', 'status'];
+
     use \App\Models\Concerns\BelongsToTenant;
     protected $table = 'client_pipeline';
 

@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['name', 'module', 'description'])]
-class Permission extends Model {}
+class Permission extends Model {
+    protected $fillable = ['name', 'module', 'description'];
+}

@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['ticket_id', 'old_status', 'new_status', 'changed_by', 'comment', 'created_at'])]
 class SupportTicketStatusHistory extends Model
 {
+    protected $fillable = ['ticket_id', 'old_status', 'new_status', 'changed_by', 'comment', 'created_at'];
+
     public $timestamps = false;
 
     protected function casts(): array

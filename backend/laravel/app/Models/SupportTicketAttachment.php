@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['tenant_id', 'ticket_id', 'message_id', 'uploaded_by', 'file_path', 'file_name', 'file_type', 'file_size'])]
 class SupportTicketAttachment extends Model
 {
+    protected $fillable = ['tenant_id', 'ticket_id', 'message_id', 'uploaded_by', 'file_path', 'file_name', 'file_type', 'file_size'];
+
     use \App\Models\Concerns\BelongsToTenant;
     public function ticket(): BelongsTo
     {

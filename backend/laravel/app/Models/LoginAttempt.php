@@ -2,12 +2,12 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['email', 'ip_address', 'attempts', 'blocked_until', 'last_attempt_at'])]
 class LoginAttempt extends Model
 {
+    protected $fillable = ['email', 'ip_address', 'attempts', 'blocked_until', 'last_attempt_at'];
+
     protected function casts(): array
     {
         return [

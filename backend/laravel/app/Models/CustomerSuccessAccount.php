@@ -2,14 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['tenant_id', 'client_id', 'owner_user_id', 'status', 'health_mode', 'manual_health', 'health_score', 'notes', 'last_contact_at'])]
 class CustomerSuccessAccount extends Model
 {
+    protected $fillable = ['tenant_id', 'client_id', 'owner_user_id', 'status', 'health_mode', 'manual_health', 'health_score', 'notes', 'last_contact_at'];
+
     use Concerns\BelongsToTenant;
 
     protected function casts(): array

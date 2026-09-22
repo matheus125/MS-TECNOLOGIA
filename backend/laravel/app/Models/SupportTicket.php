@@ -2,14 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['tenant_id', 'client_id', 'equipment_id', 'user_id', 'assigned_to', 'number', 'origin', 'title', 'description', 'priority', 'status', 'category', 'sla_id', 'first_response_at', 'due_response_at', 'due_resolution_at', 'sla_status', 'opened_at', 'closed_at'])]
 class SupportTicket extends Model
 {
+    protected $fillable = ['tenant_id', 'client_id', 'equipment_id', 'user_id', 'assigned_to', 'number', 'origin', 'title', 'description', 'priority', 'status', 'category', 'sla_id', 'first_response_at', 'due_response_at', 'due_resolution_at', 'sla_status', 'opened_at', 'closed_at'];
+
     use \App\Models\Concerns\BelongsToTenant;
     protected function casts(): array
     {

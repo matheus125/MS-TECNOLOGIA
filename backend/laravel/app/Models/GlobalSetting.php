@@ -2,12 +2,12 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['key', 'value', 'type', 'group', 'description'])]
 class GlobalSetting extends Model
 {
+    protected $fillable = ['key', 'value', 'type', 'group', 'description'];
+
     public static function valueFor(string $key, mixed $default = null): mixed
     {
         $setting = self::where('key', $key)->first();

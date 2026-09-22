@@ -1,6 +1,6 @@
 <?php
 namespace App\Models;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
-#[Fillable(['tenant_id', 'key', 'value', 'type'])]
-class TenantSetting extends Model { use \App\Models\Concerns\BelongsToTenant; }
+class TenantSetting extends Model {
+    protected $fillable = ['tenant_id', 'key', 'value', 'type'];
+ use \App\Models\Concerns\BelongsToTenant; }
