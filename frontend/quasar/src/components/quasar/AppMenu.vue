@@ -123,6 +123,7 @@ const categoryLabels = {
     'Suporte Público'
   ],
   gestao: [
+    'Inteligência do Site',
     'Funcionários',
     'Candidaturas',
     'RH',

@@ -16,6 +16,8 @@ class PublicFormController extends ApiController
         $data = $this->validateLead($request, ['interest' => 'Contato pelo site', 'source' => 'contact']);
         $lead = $this->storeLead($request, $data);
 
+        app(\App\Services\SiteAnalytics\Collector::class)->conversion($request, 'contact_submit', $lead->id);
+
         return $this->created(['received' => true], 'Contato recebido com sucesso.');
     }
 
@@ -23,6 +25,8 @@ class PublicFormController extends ApiController
     {
         $data = $this->validateLead($request, ['interest' => 'Solicitação de orçamento', 'source' => 'quote_request']);
         $lead = $this->storeLead($request, $data);
+
+        app(\App\Services\SiteAnalytics\Collector::class)->conversion($request, 'quote_submit', $lead->id);
 
         return $this->created(['received' => true], 'Solicitação de orçamento recebida.');
     }
@@ -51,6 +55,8 @@ class PublicFormController extends ApiController
 
         $support = PublicSupportRequest::create($data);
         $this->publicLog($request, 'public_support_request', 'support', "Solicitação pública {$support->id} recebida.");
+
+        app(\App\Services\SiteAnalytics\Collector::class)->conversion($request, 'support_submit', $support->id);
 
         return $this->created(['received' => true], 'Solicitação de suporte recebida.');
     }

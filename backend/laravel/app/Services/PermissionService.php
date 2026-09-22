@@ -13,6 +13,15 @@ class PermissionService
 {
     public function has(User $user, string $permission): bool
     {
+        if (str_starts_with($permission, 'site_analytics.')) {
+            if (! $user->isActive() || ! $user->hasRole('admin', 'super_admin')) return false;
+            $msTenant = config('site_analytics.internal_tenant_id');
+            if ($user->role !== 'super_admin' && (! $msTenant || (int) $user->tenant_id !== (int) $msTenant)) return false;
+            $id = Permission::where('name', $permission)->value('id');
+            if (! $id) return false;
+            $direct = UserPermission::where('user_id', $user->id)->where('permission_id', $id)->first();
+            return $direct ? (bool) $direct->allowed : RolePermission::where('role', $user->role)->where('permission_id', $id)->exists();
+        }
         if ($user->hasRole('super_admin', 'admin')) {
             return true;
         }
@@ -38,7 +47,7 @@ class PermissionService
     public function namesFor(User $user): Collection
     {
         if ($user->hasRole('super_admin', 'admin')) {
-            return Permission::query()->pluck('name');
+            return Permission::query()->pluck('name')->filter(fn ($name) => $this->has($user, $name))->values();
         }
 
         return Cache::remember("user_permissions:{$user->id}", 300, function () use ($user) {

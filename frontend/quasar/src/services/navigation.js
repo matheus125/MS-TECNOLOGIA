@@ -26,6 +26,12 @@ export const roleLabels = {
 
 export const menus = {
   super_admin: [
+    {
+      label: 'Inteligência do Site',
+      icon: 'analytics',
+      to: '/gestao/site-analytics',
+      permission: 'site_analytics.view'
+    },
     { label: 'Dashboard', icon: 'dashboard', to: '/superadmin/dashboard' },
     { label: 'Empresas', icon: 'domain', to: '/superadmin/tenants' },
     {
@@ -52,6 +58,12 @@ export const menus = {
     }
   ],
   admin: [
+    {
+      label: 'Inteligência do Site',
+      icon: 'analytics',
+      to: '/gestao/site-analytics',
+      permission: 'site_analytics.view'
+    },
     { label: 'Dashboard', icon: 'dashboard', to: '/admin/dashboard' },
     { label: 'Meu Perfil', icon: 'person', to: '/perfil' },
     { label: 'Clientes', icon: 'groups', to: '/admin/clientes' },

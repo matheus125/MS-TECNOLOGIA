@@ -179,6 +179,7 @@
     var normalized = defaultConsent(consent);
     analyticsAllowed = Boolean(normalized.analytics);
     updateConsentMode(normalized);
+    window.dispatchEvent(new CustomEvent("ms:consent-changed"));
 
     if (normalized.analytics) {
       loadGoogleAnalytics();
@@ -395,6 +396,7 @@
   }
 
   window.MSCookies = {
+    analyticsAllowed: function () { var current = readConsent(); return isValidConsent(current) && current.analytics === true; },
     openPreferences: openPreferences,
     applyConsent: applyConsent,
     trackEvent: trackEvent,

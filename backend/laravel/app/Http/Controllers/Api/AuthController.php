@@ -228,6 +228,7 @@ class AuthController extends ApiController
             'email' => $user->email,
             'role' => $user->role,
             'status' => $user->status,
+            'permissions' => app(\App\Services\PermissionService::class)->namesFor($user),
         ];
     }
 }

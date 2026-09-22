@@ -297,6 +297,8 @@
 
       try {
         const formData = new FormData(form);
+        const analytics = window.MSAnalytics?.context();
+        if (analytics) formData.set('analytics', JSON.stringify(analytics));
         const options = { method: 'POST' };
 
         if (hasFile) {

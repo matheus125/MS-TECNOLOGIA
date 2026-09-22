@@ -4,7 +4,7 @@
     :mini="mini"
     :width="272"
     :mini-width="78"
-    mini-to-overlay
+    :mini-to-overlay="mini"
     class="app-sidebar"
     show-if-above
     @update:model-value="$emit('update:modelValue', $event)"

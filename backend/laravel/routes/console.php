@@ -102,3 +102,10 @@ Schedule::call(function (): void {
 })->dailyAt('05:00');
 Schedule::job(new ExpireContractsJob())->dailyAt('04:00');
 Schedule::job(new RefreshSupportSlaJob())->everyFifteenMinutes();
+
+Schedule::job(new \App\Jobs\AggregateSiteAnalyticsJob())->hourly()->withoutOverlapping();
+Schedule::job(new \App\Jobs\PruneSiteAnalyticsJob())->dailyAt('05:30')->withoutOverlapping();
+Artisan::command('ms:analytics-aggregate', function () {
+    app()->call([new \App\Jobs\AggregateSiteAnalyticsJob, 'handle']);
+    $this->info('Agregação de analytics concluída.');
+});

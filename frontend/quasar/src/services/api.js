@@ -1252,3 +1252,19 @@ export const generateQuotePdf = id => request(`/quotes/${id}/pdf`)
 export const generateInvoicePdf = id => request(`/invoices/${id}/pdf`)
 export const generateServiceOrderPdf = id =>
   request(`/service-orders/${id}/pdf`)
+
+export async function downloadSiteAnalytics(query) {
+  const response = await fetch(
+    `${API_BASE_URL}/admin/site-analytics/export?${query}`,
+    {
+      headers: { Authorization: `Bearer ${getToken()}`, Accept: 'text/csv' }
+    }
+  )
+  if (!response.ok) throw new Error('Não foi possível exportar o relatório.')
+  const url = URL.createObjectURL(await response.blob())
+  const link = document.createElement('a')
+  link.href = url
+  link.download = 'site-analytics.csv'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}

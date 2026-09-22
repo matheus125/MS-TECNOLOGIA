@@ -1,5 +1,20 @@
 const routes = [
   {
+    path: '/gestao/site-analytics',
+    component: () => import('@/layouts/MainLayout.vue'),
+    meta: {
+      requiresAuth: true,
+      roles: ['admin', 'super_admin'],
+      permission: 'site_analytics.view'
+    },
+    children: [
+      {
+        path: '',
+        component: () => import('@/pages/admin/SiteAnalyticsPage.vue')
+      }
+    ]
+  },
+  {
     path: '/',
     redirect: '/login'
   },

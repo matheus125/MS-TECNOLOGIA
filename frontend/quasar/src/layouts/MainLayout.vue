@@ -24,11 +24,17 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import AppSidebar from '@/components/quasar/AppSidebar.vue'
 import AppTopbar from '@/components/quasar/AppTopbar.vue'
-import { getUserRole, logout } from '@/services/api.js'
+import {
+  getUserRole,
+  logout,
+  getStoredUser,
+  request,
+  setUser
+} from '@/services/api.js'
 import { menus, roleLabels } from '@/services/navigation.js'
 
 const leftDrawerOpen = ref(false)
@@ -36,7 +42,23 @@ const leftDrawerMini = ref(false)
 const leaving = ref(false)
 const router = useRouter()
 const role = computed(() => getUserRole() || 'cliente')
-const menuItems = computed(() => menus[role.value] || [])
+const currentUser = ref(getStoredUser())
+const menuItems = computed(() =>
+  (menus[role.value] || []).filter(
+    item =>
+      !item.permission ||
+      currentUser.value?.permissions?.includes(item.permission)
+  )
+)
+onMounted(async () => {
+  try {
+    const response = await request('/auth/me')
+    currentUser.value = response.user
+    setUser(response.user)
+  } catch {
+    /* API errors are handled by the current page. */
+  }
+})
 const areaLabel = computed(() => roleLabels[role.value] || 'Sistema Interno')
 
 function toggleLeftDrawer() {

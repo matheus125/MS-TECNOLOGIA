@@ -10,7 +10,8 @@
     "backend:test": "php backend/laravel/artisan test",
     "screenshots:portfolio": "node scripts/generate-portfolio-screenshots.js",
     "screenshots:portfolio:demo": "node scripts/generate-portfolio-screenshots.js --demo",
-    "screenshots:portfolio:dry-run": "node scripts/generate-portfolio-screenshots.js --dry-run"
+    "screenshots:portfolio:dry-run": "node scripts/generate-portfolio-screenshots.js --dry-run",
+    "test:site-analytics": "node tests/site-analytics-browser.mjs"
   },
   "devDependencies": {
     "playwright": "^1.49.1"

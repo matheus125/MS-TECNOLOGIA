@@ -4,6 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="refresh" content="0; url=index.php#about">
+  <script>
+    const target = new URL('index.php#about', location.href);
+    const params = new URLSearchParams(location.search);
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(key => {
+      if (params.has(key)) target.searchParams.set(key, params.get(key));
+    });
+    location.replace(target.href);
+  </script>
   <title>Sobre | MS Soluções em Tecnologia</title>
   <link href="assets/img/favicon/favicon.ico" rel="icon">
   <link href="assets/css/cookies.css" rel="stylesheet">
@@ -11,5 +19,6 @@
 <body>
   <p><a href="index.php#about">Acessar seção Sobre</a></p>
   <script src="assets/js/cookies.js"></script>
+  <script defer src="assets/js/analytics.js"></script>
 </body>
 </html>

@@ -7,7 +7,12 @@ import {
 } from 'vue-router'
 
 import routes from './routes.js'
-import { getUserRole, isAuthenticated } from '@/services/api.js'
+import {
+  getUserRole,
+  isAuthenticated,
+  request,
+  setUser
+} from '@/services/api.js'
 import { roleHome } from '@/services/navigation.js'
 
 /*
@@ -36,7 +41,7 @@ export default defineRouter((/* { store, ssrContext } */) => {
     history: createHistory(import.meta.env.QUASAR_VUE_ROUTER_BASE)
   })
 
-  Router.beforeEach(to => {
+  Router.beforeEach(async to => {
     if (to.meta.requiresAuth && !isAuthenticated()) {
       return { path: '/login', query: { redirect: to.fullPath } }
     }
@@ -59,6 +64,16 @@ export default defineRouter((/* { store, ssrContext } */) => {
       }
     }
 
+    if (to.meta.permission) {
+      try {
+        const response = await request('/auth/me')
+        setUser(response.user)
+        if (!response.user.permissions?.includes(to.meta.permission))
+          return '/403'
+      } catch {
+        return '/403'
+      }
+    }
     return true
   })
 

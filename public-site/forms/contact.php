@@ -31,6 +31,7 @@ $payload = json_encode([
     'interest' => $subject,
     'message' => $message,
     'website' => $_POST['website'] ?? '',
+    'analytics' => is_string($_POST['analytics'] ?? null) && strlen($_POST['analytics']) <= 1024 ? $_POST['analytics'] : null,
 ]);
 
 if (! function_exists('curl_init')) {

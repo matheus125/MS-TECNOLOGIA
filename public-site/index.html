@@ -6,7 +6,12 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <meta http-equiv="refresh" content="0; url=index.php">
   <script>
-    window.location.replace('index.php' + window.location.hash);
+    const target = new URL('index.php' + window.location.hash, location.href);
+    const params = new URLSearchParams(location.search);
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(key => {
+      if (params.has(key)) target.searchParams.set(key, params.get(key));
+    });
+    window.location.replace(target.href);
   </script>
 
   <title>MS Soluções em Tecnologia | Sites, Sistemas Web e Automação</title>
@@ -54,10 +59,10 @@
           <li><a class="nav-link scrollto" href="#servicos">Serviços</a></li>
           <li><a class="nav-link scrollto" href="#portfolio">Portfólio</a></li>
           <li><a class="nav-link" href="planos.html">Planos</a></li>
-          <li><a class="nav-link scrollto" href="#area-cliente" data-track="login">Área do Cliente</a></li>
+          <li><a class="nav-link scrollto" href="#area-cliente" data-track="login" data-analytics-cta="site_login_1">Área do Cliente</a></li>
           <li><a class="nav-link scrollto" href="#depoimentos">Depoimentos</a></li>
           <li><a class="nav-link scrollto" href="#contact">Contato</a></li>
-          <li><a class="getstarted" href="/wpp" target="_blank" rel="noopener" data-track="orcamento">Solicitar orçamento</a></li>
+          <li><a class="getstarted" href="/wpp" target="_blank" rel="noopener" data-track="orcamento" data-analytics-cta="site_quote_1">Solicitar orçamento</a></li>
         </ul>
         <i class="bi bi-list mobile-nav-toggle"></i>
       </nav>
@@ -72,8 +77,8 @@
           <h1 data-aos="fade-up">Sites, sistemas e automações para acelerar o crescimento da sua empresa</h1>
           <h2 data-aos="fade-up" data-aos-delay="200">Criamos soluções digitais com visual profissional, foco em desempenho e organização de processos para pequenas e médias empresas.</h2>
           <div class="hero-cta" data-aos="fade-up" data-aos-delay="400">
-            <a href="#contact" class="btn-get-started scrollto" data-track="orcamento">Falar com a MS</a>
-            <a href="/wpp" class="btn-outline-hero" target="_blank" rel="noopener" data-track="whatsapp"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+            <a href="#contact" class="btn-get-started scrollto" data-track="orcamento" data-analytics-cta="site_quote_2">Falar com a MS</a>
+            <a href="/wpp" class="btn-outline-hero" target="_blank" rel="noopener" data-track="whatsapp" data-analytics-cta="site_whatsapp_1"><i class="bi bi-whatsapp"></i> WhatsApp</a>
           </div>
           <div class="hero-mini-stats" data-aos="fade-up" data-aos-delay="500">
             <div><strong>+15</strong><span>projetos entregues</span></div>
@@ -190,28 +195,28 @@
         </div>
         <div class="row gy-4">
           <div class="col-md-6 col-lg-3 d-flex align-items-stretch">
-            <div class="icon-box" data-aos="fade-up" data-aos-delay="100">
+            <div class="icon-box" data-aos="fade-up" data-aos-delay="100" data-analytics-service="desenvolvimento-web">
               <div class="icon"><i class="bx bx-code-alt"></i></div>
               <h4 class="title">Desenvolvimento web</h4>
               <p class="description">Sites institucionais, landing pages e sistemas web sob medida com layout moderno e responsivo.</p>
             </div>
           </div>
           <div class="col-md-6 col-lg-3 d-flex align-items-stretch">
-            <div class="icon-box" data-aos="fade-up" data-aos-delay="200">
+            <div class="icon-box" data-aos="fade-up" data-aos-delay="200" data-analytics-service="consultoria">
               <div class="icon"><i class="bx bx-line-chart"></i></div>
               <h4 class="title">Consultoria</h4>
               <p class="description">Análise de processos, melhoria de fluxos e apoio técnico para tomada de decisão e evolução do sistema.</p>
             </div>
           </div>
           <div class="col-md-6 col-lg-3 d-flex align-items-stretch">
-            <div class="icon-box" data-aos="fade-up" data-aos-delay="300">
+            <div class="icon-box" data-aos="fade-up" data-aos-delay="300" data-analytics-service="automacao-processos">
               <div class="icon"><i class="bx bx-cog"></i></div>
               <h4 class="title">Automação de processos</h4>
               <p class="description">Reduza tarefas repetitivas, organize informações e ganhe produtividade com automações e integrações.</p>
             </div>
           </div>
           <div class="col-md-6 col-lg-3 d-flex align-items-stretch">
-            <div class="icon-box" data-aos="fade-up" data-aos-delay="400">
+            <div class="icon-box" data-aos="fade-up" data-aos-delay="400" data-analytics-service="solucoes-sob-medida">
               <div class="icon"><i class="bx bx-devices"></i></div>
               <h4 class="title">Soluções sob medida</h4>
               <p class="description">Projetos personalizados para necessidades específicas, com foco em escalabilidade e eficiência operacional.</p>
@@ -365,8 +370,8 @@
             <div class="client-area-side">
               <h4>Já é cliente?</h4>
               <p>Entre em contato para receber seu acesso ou solicitar suporte diretamente pelo WhatsApp.</p>
-              <a class="btn-client-primary" href="/wpp" target="_blank" rel="noopener" data-track="whatsapp">Solicitar suporte</a>
-              <a class="btn-client-secondary scrollto" href="#contact" data-track="login">Pedir acesso</a>
+              <a class="btn-client-primary" href="/wpp" target="_blank" rel="noopener" data-track="whatsapp" data-analytics-cta="site_whatsapp_2">Solicitar suporte</a>
+              <a class="btn-client-secondary scrollto" href="#contact" data-track="login" data-analytics-cta="site_login_2">Pedir acesso</a>
             </div>
           </div>
         </div>
@@ -428,7 +433,7 @@
             <p>Fale com a MS para receber um atendimento rápido, entender a melhor estratégia e tirar seu projeto do papel.</p>
           </div>
           <div class="col-lg-4 text-lg-end">
-            <a href="/wpp" target="_blank" rel="noopener" class="cta-button" data-track="whatsapp">Chamar no WhatsApp</a>
+            <a href="/wpp" target="_blank" rel="noopener" class="cta-button" data-track="whatsapp" data-analytics-cta="site_whatsapp_3">Chamar no WhatsApp</a>
           </div>
         </div>
       </div>
@@ -449,7 +454,7 @@
                 <a href="https://github.com/" class="twitter" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
                 <a href="https://facebook.com/" class="facebook" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
                 <a href="https://instagram.com/" class="instagram" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-                <a href="/wpp" class="linkedin" target="_blank" rel="noopener" aria-label="WhatsApp" data-track="whatsapp"><i class="bi bi-whatsapp"></i></a>
+                <a href="/wpp" class="linkedin" target="_blank" rel="noopener" aria-label="WhatsApp" data-track="whatsapp" data-analytics-cta="site_whatsapp_4"><i class="bi bi-whatsapp"></i></a>
               </div>
             </div>
           </div>
@@ -591,7 +596,7 @@
     </div>
   </footer>
 
-  <a href="/wpp" class="whatsapp-float d-flex align-items-center justify-content-center" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" data-track="whatsapp"><i class="bi bi-whatsapp"></i></a>
+  <a href="/wpp" class="whatsapp-float d-flex align-items-center justify-content-center" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" data-track="whatsapp" data-analytics-cta="site_whatsapp_5"><i class="bi bi-whatsapp"></i></a>
   <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
   <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
@@ -610,5 +615,6 @@
     };
   </script>
   <script src="assets/js/cookies.js"></script>
+  <script defer src="assets/js/analytics.js"></script>
 </body>
 </html>

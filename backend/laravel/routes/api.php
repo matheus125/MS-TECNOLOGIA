@@ -565,3 +565,13 @@ Route::middleware(['auth:sanctum', 'tenant', 'tenant.active', 'maintenance'])->g
             Route::post('/checkout-sessions/{checkoutSession}/mark-paid', [TenantRegistrationController::class, 'markCheckoutPaid']);
         });
 });
+
+// Global MS analytics: intentionally outside customer tenant middleware.
+Route::get('/public/analytics/config', [\App\Http\Controllers\Api\SiteAnalyticsController::class, 'config'])->middleware('throttle:60,1');
+Route::post('/public/analytics/events', [\App\Http\Controllers\Api\SiteAnalyticsController::class, 'store'])
+    ->middleware([\App\Http\Middleware\SiteAnalyticsIntake::class, 'throttle:site-analytics']);
+Route::prefix('admin/site-analytics')->middleware(['auth:sanctum', 'active', 'role:admin,super_admin', 'permission:site_analytics.view'])->group(function () {
+    Route::get('/report', [\App\Http\Controllers\Api\SiteAnalyticsController::class, 'report']);
+    Route::get('/history', [\App\Http\Controllers\Api\SiteAnalyticsController::class, 'history']);
+    Route::get('/export', [\App\Http\Controllers\Api\SiteAnalyticsController::class, 'export'])->middleware('permission:site_analytics.export');
+});
