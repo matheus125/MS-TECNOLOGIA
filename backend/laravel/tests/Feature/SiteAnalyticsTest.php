@@ -178,10 +178,10 @@ class SiteAnalyticsTest extends TestCase
         $this->postJson('/api/public/contact', ['name' => 'Bia', 'email' => 'bia@example.com', 'message' => 'Contato', 'analytics' => $context])->assertCreated();
         $this->assertSame(1, DB::table('site_analytics_events')->where('event_type', 'contact_submit')->count());
     }
-    public function test_no_internal_tenant_setting_and_inactive_users_are_denied(): void
+    public function test_no_internal_tenant_setting_allows_admin_but_inactive_users_are_denied(): void
     {
         $admin = $this->admin(); config(['site_analytics.internal_tenant_id' => null]);
-        $this->actingAs($admin)->getJson($this->url())->assertForbidden();
+        $this->actingAs($admin)->getJson($this->url())->assertOk();
         config(['site_analytics.internal_tenant_id' => $admin->tenant_id]);
         $admin->update(['status' => 'inactive']);
         $this->getJson($this->url())->assertForbidden();

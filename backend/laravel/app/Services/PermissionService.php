@@ -16,7 +16,10 @@ class PermissionService
         if (str_starts_with($permission, 'site_analytics.')) {
             if (! $user->isActive() || ! $user->hasRole('admin', 'super_admin')) return false;
             $msTenant = config('site_analytics.internal_tenant_id');
-            if ($user->role !== 'super_admin' && (! $msTenant || (int) $user->tenant_id !== (int) $msTenant)) return false;
+            // The explicit tenant setting is an optional hardening gate. In a
+            // local/internal installation without that setting, an active
+            // admin still has the requested admin-level access.
+            if ($user->role !== 'super_admin' && $msTenant && (int) $user->tenant_id !== (int) $msTenant) return false;
             $id = Permission::where('name', $permission)->value('id');
             if (! $id) return false;
             $direct = UserPermission::where('user_id', $user->id)->where('permission_id', $id)->first();

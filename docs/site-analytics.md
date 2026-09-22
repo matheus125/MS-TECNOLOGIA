@@ -70,7 +70,7 @@ Rotas administrativas exigem Sanctum, usuário ativo, papel `admin` ou `super_ad
 - Admin precisa pertencer exatamente ao `SITE_ANALYTICS_INTERNAL_TENANT_ID` configurado.
 - Super Admin pode acessar globalmente se tiver as permissões.
 - Negação direta em `user_permissions` prevalece inclusive para Admin/Super Admin neste módulo.
-- Sem configuração da empresa MS, admins são bloqueados por padrão; Super Admin autorizado continua disponível.
+- Sem configuração da empresa MS, um Admin ativo pode acessar em instalações internas; quando `SITE_ANALYTICS_INTERNAL_TENANT_ID` é preenchido, ele funciona como uma barreira adicional e restringe o acesso ao tenant configurado.
 - Clientes, funcionários, suporte, comercial, financeiro, RH e compliance não recebem acesso, mesmo que alguém lhes conceda isoladamente uma permissão analítica.
 - Admins de clientes SaaS não podem acessar dados da MS.
 
