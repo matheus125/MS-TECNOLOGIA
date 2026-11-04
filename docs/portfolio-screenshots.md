@@ -197,3 +197,24 @@ Rodar com navegador visível:
 ```bash
 SCREENSHOT_HEADLESS=false npm run screenshots:portfolio:demo
 ```
+
+## Continuação do portfólio — setembro de 2026
+
+Os cards em `public-site/index.php` também incluem Locmotos (9 telas), Rômulo Nutri (6 seções), SIGES (7 telas) e Restaurant System (8 telas). As imagens publicadas pelo site ficam em `public-site/assets/img/portfolio/screenshots/<projeto>/desktop/`.
+
+As URLs locais desses projetos estão em `config/screenshots.json`. Para capturar apenas um projeto preservando o índice existente:
+
+```bash
+node scripts/generate-portfolio-screenshots.js --project locmotos --web-only --append --demo
+node scripts/generate-portfolio-screenshots.js --project romulo-nutri --web-only --append
+```
+
+Para aplicações com autenticação por token, a rotina aceita um estado de sessão do Playwright via `SIGES_STORAGE_STATE` ou `RESTAURANT_SYSTEM_STORAGE_STATE`. O valor deve apontar para um arquivo local temporário; nunca versionar esse arquivo. O Locmotos usa `LOCMOTOS_USER` e `LOCMOTOS_PASSWORD`.
+
+As seções do site institucional usam a ação `scrollTo` para enquadrar cada seção. As telas internas são capturadas em modo demo. Redirecionamentos para login interrompem a captura da tela. Revise os prints antes de copiá-los para a pasta pública. A tela de relatórios do restaurante foi excluída porque apresentou um erro no ambiente local.
+
+Execute as capturas sequencialmente quando usar `--append`, pois compartilham o manifesto. Para reconstruir o índice a partir dos arquivos existentes:
+
+```bash
+node scripts/generate-portfolio-screenshots.js --index-only
+```

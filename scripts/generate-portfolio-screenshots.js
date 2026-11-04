@@ -306,6 +306,7 @@ async function captureScreenSet(browser, config, outputDir, manifest, projectNam
 async function captureViewportGroup(browser, config, outputDir, manifest, projectName, project, options) {
   const viewport = config.viewports[options.viewportName]
   const context = await browser.newContext({
+    ...(process.env[`${envPrefix(projectName)}_STORAGE_STATE`] ? { storageState: process.env[`${envPrefix(projectName)}_STORAGE_STATE`] } : {}),
     viewport: { width: viewport.width, height: viewport.height },
     isMobile: Boolean(viewport.isMobile),
     deviceScaleFactor: viewport.isMobile ? 2 : 1,
@@ -316,7 +317,7 @@ async function captureViewportGroup(browser, config, outputDir, manifest, projec
   const page = await context.newPage()
   page.setDefaultTimeout(Number(process.env.SCREENSHOT_TIMEOUT_MS || 15000))
 
-  let loggedIn = false
+  let loggedIn = Boolean(process.env[`${envPrefix(projectName)}_STORAGE_STATE`])
   let index = 1
 
   for (const screen of options.screens) {
@@ -328,6 +329,9 @@ async function captureViewportGroup(browser, config, outputDir, manifest, projec
 
       const url = screen.url || joinUrl(options.baseUrl, screen.path || '/')
       await gotoReady(page, url)
+      if (needsAuth && /(?:\/|#\/)login(?:[/?#]|$)/.test(page.url())) {
+        throw new Error('A tela redirecionou para o login; captura cancelada.')
+      }
       await preparePageForScreenshot(page, DEMO_MODE)
       await runScreenActions(page, screen)
       await applyDemoContentMask(page, DEMO_MODE)
@@ -491,6 +495,11 @@ async function applyDemoContentMask(page, demoMode) {
 
 async function runScreenActions(page, screen) {
   for (const action of screen.actions || []) {
+    if (action.scrollTo) {
+      await page.locator(action.scrollTo).first().evaluate(element => element.scrollIntoView({ block: 'start', behavior: 'instant' }))
+      await page.waitForTimeout(Number(action.afterWait || WAIT_MS))
+      continue
+    }
     if (action.wait) {
       await page.waitForTimeout(Number(action.wait))
       continue

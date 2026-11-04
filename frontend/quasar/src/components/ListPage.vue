@@ -6,6 +6,7 @@
       :columns="columns"
       :loading="loading"
       :title="title"
+      :create-label="`Novo ${entityLabel}`"
       :can-create="Boolean(createAction)"
       :can-view="true"
       :can-edit="Boolean(updateAction)"
@@ -81,7 +82,11 @@
       </q-form>
     </BaseDialog>
 
-    <BaseDialog v-model="viewDialog" title="Detalhes" width="760px">
+    <BaseDialog
+      v-model="viewDialog"
+      :title="`Detalhes de ${entityLabel}`"
+      width="760px"
+    >
       <q-list bordered separator>
         <q-item v-for="column in columns" :key="column.name">
           <q-item-section>
@@ -114,7 +119,8 @@ const props = defineProps({
   updateAction: { type: Function, default: null },
   removeAction: { type: Function, default: null },
   defaultValues: { type: Object, default: () => ({}) },
-  lookupLoaders: { type: Object, default: () => ({}) }
+  lookupLoaders: { type: Object, default: () => ({}) },
+  entityLabel: { type: String, default: '' }
 })
 
 const rows = ref([])
@@ -154,7 +160,13 @@ const editableFields = computed(() =>
 )
 
 const dialogTitle = computed(() =>
-  mode.value === 'create' ? `Novo: ${props.title}` : `Editar: ${props.title}`
+  mode.value === 'create'
+    ? `Novo ${entityLabel.value}`
+    : `Editar ${entityLabel.value}`
+)
+
+const entityLabel = computed(
+  () => props.entityLabel || singularize(props.title)
 )
 
 onMounted(loadRows)
@@ -283,7 +295,9 @@ async function saveRow() {
 async function removeRow(row) {
   if (!props.removeAction) return
 
-  const confirmed = window.confirm('Confirma a inativação deste registro?')
+  const confirmed = window.confirm(
+    `Confirma a inativação deste ${entityLabel.value}?`
+  )
   if (!confirmed) return
 
   loading.value = true
@@ -339,6 +353,40 @@ function formatDateForInput(value) {
   if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return text
 
   return text.slice(0, 10)
+}
+
+function singularize(value) {
+  const normalized = String(value || '').trim()
+  const known = {
+    Usuários: 'usuário',
+    Clientes: 'cliente',
+    Leads: 'lead',
+    Orçamentos: 'orçamento',
+    Propostas: 'proposta',
+    Contratos: 'contrato',
+    Projetos: 'projeto',
+    Equipamentos: 'equipamento',
+    Chamados: 'chamado',
+    Notificações: 'notificação',
+    Permissões: 'permissão',
+    Anúncios: 'anúncio',
+    Agendamentos: 'agendamento',
+    Funcionários: 'funcionário',
+    Documentos: 'documento',
+    Faturas: 'fatura',
+    Pagamentos: 'pagamento',
+    Tarefas: 'tarefa',
+    Benefícios: 'benefício',
+    Assinaturas: 'assinatura',
+    'Ordens de Serviço': 'ordem de serviço',
+    'Inteligência do Site': 'insight do site'
+  }
+
+  if (known[normalized]) return known[normalized]
+  if (/ões$/i.test(normalized))
+    return normalized.replace(/ões$/i, 'ão').toLowerCase()
+  if (/s$/i.test(normalized)) return normalized.slice(0, -1).toLowerCase()
+  return normalized.toLowerCase()
 }
 
 function rulesFor(field) {

@@ -23,7 +23,7 @@
           unelevated
           color="primary"
           icon="add"
-          label="Novo"
+          :label="createLabel"
           @click="$emit('create')"
         />
       </div>
@@ -144,7 +144,8 @@ const props = defineProps({
   canCreate: { type: Boolean, default: false },
   canView: { type: Boolean, default: false },
   canEdit: { type: Boolean, default: false },
-  canRemove: { type: Boolean, default: false }
+  canRemove: { type: Boolean, default: false },
+  createLabel: { type: String, default: 'Novo registro' }
 })
 
 defineEmits(['create', 'view', 'edit', 'remove'])

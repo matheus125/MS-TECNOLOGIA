@@ -260,6 +260,7 @@ if ($path === '/wpp') {
               <li data-filter="*" class="filter-active">Tudo</li>
               <li data-filter=".filter-sistemas">Sistemas</li>
               <li data-filter=".filter-mobile">Mobile</li>
+              <li data-filter=".filter-sites">Sites</li>
               <li data-filter=".filter-automacao">Automação</li>
               <li data-filter=".filter-governo">Governo</li>
               <li data-filter=".filter-instituto">Instituto</li>
@@ -284,6 +285,10 @@ if ($path === '/wpp') {
               'API_RELATORIO_PRATO' => 'api-relatorio-prato-',
               'CENAF' => 'cenaf-',
               'YANOMAMI' => 'yanomami-',
+              'locmotos' => 'locmotos-',
+              'romulo-nutri' => 'romulo-nutri-',
+              'SIGES' => 'siges-',
+              'restaurant-system' => 'restaurant-system-',
             ];
             $suffixes = ['-desktop', '-web-desktop', '-mobile-version'];
             $slug = preg_replace('/^' . preg_quote($prefixes[$project] ?? '', '/') . '/', '', $slug);
@@ -340,6 +345,54 @@ if ($path === '/wpp') {
                 'Web Desktop' => msPortfolioFiles('assets/img/portfolio/screenshots/CENAF/web-desktop'),
                 'Web Mobile' => msPortfolioFiles('assets/img/portfolio/screenshots/CENAF/web-mobile'),
                 'Versão Mobile' => msPortfolioFiles('assets/img/portfolio/screenshots/CENAF/mobile-version'),
+              ],
+            ],
+            [
+              'name' => 'locmotos',
+              'title' => 'Locmotos',
+              'type' => 'Comércio e Serviços',
+              'platform' => 'Sistema Web Responsivo',
+              'filters' => ['filter-sistemas'],
+              'cover' => 'assets/img/portfolio/screenshots/locmotos/desktop/01-locmotos-dashboard-desktop.png',
+              'description' => 'Gestão de locação de motos e bicicletas, com controle de frota, produtos, vendas, financeiro e relatórios.',
+              'screenshots' => [
+                'Desktop' => msPortfolioFiles('assets/img/portfolio/screenshots/locmotos/desktop'),
+              ],
+            ],
+            [
+              'name' => 'romulo-nutri',
+              'title' => 'Rômulo Nutri',
+              'type' => 'Nutrição',
+              'platform' => 'Site Institucional',
+              'filters' => ['filter-sites'],
+              'cover' => 'assets/img/portfolio/screenshots/romulo-nutri/desktop/01-romulo-nutri-inicio-desktop.png',
+              'description' => 'Site institucional para apresentação profissional, planos de acompanhamento nutricional, serviços e contato com a equipe.',
+              'screenshots' => [
+                'Desktop' => msPortfolioFiles('assets/img/portfolio/screenshots/romulo-nutri/desktop'),
+              ],
+            ],
+            [
+              'name' => 'SIGES',
+              'title' => 'SIGES — Gestão SEAS',
+              'type' => 'Governo',
+              'platform' => 'Sistema Web Responsivo',
+              'filters' => ['filter-sistemas', 'filter-governo'],
+              'cover' => 'assets/img/portfolio/screenshots/SIGES/desktop/01-siges-dashboard-desktop.png',
+              'description' => 'Sistema integrado para gestão da Secretaria de Estado da Assistência Social, com transporte, materiais, patrimônio, suporte de informática e relatórios.',
+              'screenshots' => [
+                'Desktop' => msPortfolioFiles('assets/img/portfolio/screenshots/SIGES/desktop'),
+              ],
+            ],
+            [
+              'name' => 'restaurant-system',
+              'title' => 'Restaurant System',
+              'type' => 'Alimentação',
+              'platform' => 'Sistema Web Responsivo',
+              'filters' => ['filter-sistemas'],
+              'cover' => 'assets/img/portfolio/screenshots/restaurant-system/desktop/02-restaurant-system-atendimento-desktop.png',
+              'description' => 'Gestão de restaurantes com atendimento, pedidos, cozinha, produtos, combos, mesas e indicadores operacionais.',
+              'screenshots' => [
+                'Desktop' => msPortfolioFiles('assets/img/portfolio/screenshots/restaurant-system/desktop'),
               ],
             ],
           ];

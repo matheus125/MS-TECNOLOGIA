@@ -23,18 +23,55 @@
       "username": "CONFIGURAR_USUARIO",
       "password": "CONFIGURAR_SENHA",
       "screens": [
-        { "name": "login", "path": "/admin/login", "auth": false },
-        { "name": "dashboard", "path": "/admin" },
-        { "name": "clientes", "path": "/admin/clientes" },
-        { "name": "novo-cliente", "path": "/admin/clientes/create" },
-        { "name": "funcionarios", "path": "/admin/funcionarios" },
-        { "name": "vendas-senhas", "path": "/admin/vendas" },
-        { "name": "relatorio-senhas", "path": "/admin/relatorio/senhas" },
-        { "name": "historico-pdf", "path": "/admin/relatorio/pdf/historico" },
-        { "name": "monitoramento-atualizacoes", "path": "/admin/monitoramento-atualizacoes" },
-        { "name": "publicar-atualizacao", "path": "/admin/publicar-atualizacao" },
-        { "name": "configuracoes-sistema", "path": "/admin/configuracoes/sistema" },
-        { "name": "auditoria", "path": "/admin/seguranca/auditoria" }
+        {
+          "name": "login",
+          "path": "/admin/login",
+          "auth": false
+        },
+        {
+          "name": "dashboard",
+          "path": "/admin"
+        },
+        {
+          "name": "clientes",
+          "path": "/admin/clientes"
+        },
+        {
+          "name": "novo-cliente",
+          "path": "/admin/clientes/create"
+        },
+        {
+          "name": "funcionarios",
+          "path": "/admin/funcionarios"
+        },
+        {
+          "name": "vendas-senhas",
+          "path": "/admin/vendas"
+        },
+        {
+          "name": "relatorio-senhas",
+          "path": "/admin/relatorio/senhas"
+        },
+        {
+          "name": "historico-pdf",
+          "path": "/admin/relatorio/pdf/historico"
+        },
+        {
+          "name": "monitoramento-atualizacoes",
+          "path": "/admin/monitoramento-atualizacoes"
+        },
+        {
+          "name": "publicar-atualizacao",
+          "path": "/admin/publicar-atualizacao"
+        },
+        {
+          "name": "configuracoes-sistema",
+          "path": "/admin/configuracoes/sistema"
+        },
+        {
+          "name": "auditoria",
+          "path": "/admin/seguranca/auditoria"
+        }
       ]
     },
     "API_RELATORIO_PRATO": {
@@ -43,18 +80,55 @@
       "username": "CONFIGURAR_USUARIO",
       "password": "CONFIGURAR_SENHA",
       "screens": [
-        { "name": "login", "path": "/admin/login", "auth": false },
-        { "name": "dashboard-central", "path": "/admin" },
-        { "name": "funcionarios", "path": "/admin/funcionarios" },
-        { "name": "analise-inteligente", "path": "/admin/analise-inteligente" },
-        { "name": "historico-pdf", "path": "/admin/relatorio/pdf/historico" },
-        { "name": "planilha-mensal", "path": "/admin/relatorio/planilha" },
-        { "name": "consulta-unificada", "path": "/admin/consulta-unificada" },
-        { "name": "unidades-atualizadas", "path": "/admin/unidades-atualizadas" },
-        { "name": "monitoramento-atualizacoes", "path": "/admin/monitoramento-atualizacoes" },
-        { "name": "publicar-atualizacao", "path": "/admin/publicar-atualizacao" },
-        { "name": "permissoes", "path": "/admin/seguranca/permissoes" },
-        { "name": "auditoria", "path": "/admin/seguranca/auditoria" }
+        {
+          "name": "login",
+          "path": "/admin/login",
+          "auth": false
+        },
+        {
+          "name": "dashboard-central",
+          "path": "/admin"
+        },
+        {
+          "name": "funcionarios",
+          "path": "/admin/funcionarios"
+        },
+        {
+          "name": "analise-inteligente",
+          "path": "/admin/analise-inteligente"
+        },
+        {
+          "name": "historico-pdf",
+          "path": "/admin/relatorio/pdf/historico"
+        },
+        {
+          "name": "planilha-mensal",
+          "path": "/admin/relatorio/planilha"
+        },
+        {
+          "name": "consulta-unificada",
+          "path": "/admin/consulta-unificada"
+        },
+        {
+          "name": "unidades-atualizadas",
+          "path": "/admin/unidades-atualizadas"
+        },
+        {
+          "name": "monitoramento-atualizacoes",
+          "path": "/admin/monitoramento-atualizacoes"
+        },
+        {
+          "name": "publicar-atualizacao",
+          "path": "/admin/publicar-atualizacao"
+        },
+        {
+          "name": "permissoes",
+          "path": "/admin/seguranca/permissoes"
+        },
+        {
+          "name": "auditoria",
+          "path": "/admin/seguranca/auditoria"
+        }
       ]
     },
     "CENAF": {
@@ -64,25 +138,107 @@
       "password": "CONFIGURAR_SENHA",
       "mobileUrl": "http://localhost/CENAF/mobile",
       "screens": [
-        { "name": "login", "path": "/admin/login", "auth": false },
-        { "name": "dashboard", "path": "/admin/index" },
-        { "name": "usuarios", "path": "/admin/usuarios" },
-        { "name": "novo-usuario", "path": "/admin/usuarios/create" },
-        { "name": "dependentes", "path": "/admin/dependentes/list" },
-        { "name": "atividades", "path": "/admin/atividades-cenaf" },
-        { "name": "historico-atividades", "path": "/admin/atividade/historico" },
-        { "name": "carteirinhas-lote", "path": "/admin/carteirinhas/lote" },
-        { "name": "funcionarios", "path": "/admin/users" },
-        { "name": "permissoes", "path": "/admin/permissoes" }
+        {
+          "name": "login",
+          "path": "/admin/login",
+          "auth": false
+        },
+        {
+          "name": "dashboard",
+          "path": "/admin/index"
+        },
+        {
+          "name": "usuarios",
+          "path": "/admin/usuarios"
+        },
+        {
+          "name": "novo-usuario",
+          "path": "/admin/usuarios/create"
+        },
+        {
+          "name": "dependentes",
+          "path": "/admin/dependentes/list"
+        },
+        {
+          "name": "atividades",
+          "path": "/admin/atividades-cenaf"
+        },
+        {
+          "name": "historico-atividades",
+          "path": "/admin/atividade/historico"
+        },
+        {
+          "name": "carteirinhas-lote",
+          "path": "/admin/carteirinhas/lote"
+        },
+        {
+          "name": "funcionarios",
+          "path": "/admin/users"
+        },
+        {
+          "name": "permissoes",
+          "path": "/admin/permissoes"
+        }
       ],
       "mobileScreens": [
-        { "name": "login", "path": "/", "auth": false },
-        { "name": "dashboard", "path": "/" },
-        { "name": "menu", "path": "/", "actions": [{ "clickRole": "button", "name": "Abrir menu" }] },
-        { "name": "buscar-cadastros", "path": "/", "actions": [{ "clickText": "Buscar", "exact": true }] },
-        { "name": "novo-titular", "path": "/", "actions": [{ "clickText": "Novo", "exact": true }] },
-        { "name": "notificacoes", "path": "/", "actions": [{ "clickText": "Avisos", "exact": true }] },
-        { "name": "perfil", "path": "/", "actions": [{ "click": ".bottom-nav button:has-text(\"Perfil\")" }] }
+        {
+          "name": "login",
+          "path": "/",
+          "auth": false
+        },
+        {
+          "name": "dashboard",
+          "path": "/"
+        },
+        {
+          "name": "menu",
+          "path": "/",
+          "actions": [
+            {
+              "clickRole": "button",
+              "name": "Abrir menu"
+            }
+          ]
+        },
+        {
+          "name": "buscar-cadastros",
+          "path": "/",
+          "actions": [
+            {
+              "clickText": "Buscar",
+              "exact": true
+            }
+          ]
+        },
+        {
+          "name": "novo-titular",
+          "path": "/",
+          "actions": [
+            {
+              "clickText": "Novo",
+              "exact": true
+            }
+          ]
+        },
+        {
+          "name": "notificacoes",
+          "path": "/",
+          "actions": [
+            {
+              "clickText": "Avisos",
+              "exact": true
+            }
+          ]
+        },
+        {
+          "name": "perfil",
+          "path": "/",
+          "actions": [
+            {
+              "click": ".bottom-nav button:has-text(\"Perfil\")"
+            }
+          ]
+        }
       ]
     },
     "YANOMAMI": {
@@ -91,14 +247,218 @@
       "username": "CONFIGURAR_USUARIO",
       "password": "CONFIGURAR_SENHA",
       "screens": [
-        { "name": "login", "path": "/login", "auth": false },
-        { "name": "dashboard", "path": "/dashboard" },
-        { "name": "casos", "path": "/cases" },
-        { "name": "pessoas", "path": "/modulos/pessoas" },
-        { "name": "comunidades", "path": "/modulos/comunidades" },
-        { "name": "usuarios", "path": "/usuarios" },
-        { "name": "auditoria", "path": "/auditoria" },
-        { "name": "perfil", "path": "/profile" }
+        {
+          "name": "login",
+          "path": "/login",
+          "auth": false
+        },
+        {
+          "name": "dashboard",
+          "path": "/dashboard"
+        },
+        {
+          "name": "casos",
+          "path": "/cases"
+        },
+        {
+          "name": "pessoas",
+          "path": "/modulos/pessoas"
+        },
+        {
+          "name": "comunidades",
+          "path": "/modulos/comunidades"
+        },
+        {
+          "name": "usuarios",
+          "path": "/usuarios"
+        },
+        {
+          "name": "auditoria",
+          "path": "/auditoria"
+        },
+        {
+          "name": "perfil",
+          "path": "/profile"
+        }
+      ]
+    },
+    "locmotos": {
+      "baseUrl": "http://127.0.0.1:8111",
+      "loginUrl": "http://127.0.0.1:8111/login",
+      "screens": [
+        {
+          "name": "dashboard",
+          "path": "/"
+        },
+        {
+          "name": "motos",
+          "path": "/veiculos"
+        },
+        {
+          "name": "bicicletas",
+          "path": "/bicicletas"
+        },
+        {
+          "name": "locacoes-motos",
+          "path": "/locacoes-motos"
+        },
+        {
+          "name": "nova-locacao",
+          "path": "/locacoes-motos/create"
+        },
+        {
+          "name": "produtos",
+          "path": "/produtos"
+        },
+        {
+          "name": "vendas",
+          "path": "/vendas"
+        },
+        {
+          "name": "financeiro",
+          "path": "/financeiro"
+        },
+        {
+          "name": "relatorios",
+          "path": "/relatorios"
+        }
+      ]
+    },
+    "SIGES": {
+      "baseUrl": "http://127.0.0.1:8123",
+      "loginUrl": "http://127.0.0.1:8123/#/login",
+      "screens": [
+        {
+          "name": "dashboard",
+          "path": "/#/"
+        },
+        {
+          "name": "administracao",
+          "path": "/#/administracao"
+        },
+        {
+          "name": "transporte",
+          "path": "/#/transporte"
+        },
+        {
+          "name": "materiais-patrimonio",
+          "path": "/#/materiais"
+        },
+        {
+          "name": "informatica",
+          "path": "/#/informatica"
+        },
+        {
+          "name": "manutencao-preventiva",
+          "path": "/#/informatica/manutencao-preventiva"
+        },
+        {
+          "name": "relatorios",
+          "path": "/#/relatorios"
+        }
+      ]
+    },
+    "restaurant-system": {
+      "baseUrl": "http://127.0.0.1:8124",
+      "loginUrl": "http://127.0.0.1:8124/login",
+      "screens": [
+        {
+          "name": "dashboard",
+          "path": "/dashboard"
+        },
+        {
+          "name": "atendimento",
+          "path": "/atendimento"
+        },
+        {
+          "name": "pedidos",
+          "path": "/pedidos"
+        },
+        {
+          "name": "cozinha",
+          "path": "/cozinha"
+        },
+        {
+          "name": "produtos",
+          "path": "/produtos"
+        },
+        {
+          "name": "combos",
+          "path": "/combos"
+        },
+        {
+          "name": "categorias",
+          "path": "/categorias"
+        },
+        {
+          "name": "mesas",
+          "path": "/mesas"
+        }
+      ]
+    },
+    "romulo-nutri": {
+      "baseUrl": "http://127.0.0.1:8122",
+      "screens": [
+        {
+          "name": "inicio",
+          "path": "/",
+          "auth": false,
+          "actions": [
+            {
+              "scrollTo": "#inicio"
+            }
+          ]
+        },
+        {
+          "name": "sobre",
+          "path": "/",
+          "auth": false,
+          "actions": [
+            {
+              "scrollTo": "#sobre"
+            }
+          ]
+        },
+        {
+          "name": "acompanhamento",
+          "path": "/",
+          "auth": false,
+          "actions": [
+            {
+              "scrollTo": ".benefits"
+            }
+          ]
+        },
+        {
+          "name": "planos",
+          "path": "/",
+          "auth": false,
+          "actions": [
+            {
+              "scrollTo": "#planos"
+            }
+          ]
+        },
+        {
+          "name": "jornada",
+          "path": "/",
+          "auth": false,
+          "actions": [
+            {
+              "scrollTo": ".process"
+            }
+          ]
+        },
+        {
+          "name": "duvidas",
+          "path": "/",
+          "auth": false,
+          "actions": [
+            {
+              "scrollTo": "#faq"
+            }
+          ]
+        }
       ]
     }
   }
