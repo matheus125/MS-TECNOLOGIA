@@ -1,4 +1,8 @@
 <?php
+require_once __DIR__ . '/includes/portfolio-data.php';
+require_once __DIR__ . '/includes/portfolio-components.php';
+
+$portfolioProjects = msPortfolioProjects();
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 if ($path === '/wpp') {
   $backendWppUrl = getenv('MS_BACKEND_WPP_URL') ?: 'http://127.0.0.1:8000/wpp';
@@ -39,6 +43,7 @@ if ($path === '/wpp') {
   <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
   <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/portfolio.css" rel="stylesheet">
   <link href="assets/css/cookies.css" rel="stylesheet">
 </head>
 
@@ -248,226 +253,30 @@ if ($path === '/wpp') {
       </div>
     </section>
 
-    <section id="portfolio" class="portfolio">
+    <section id="portfolio" class="portfolio portfolio-showcase">
       <div class="container">
         <div class="section-title" data-aos="fade-up">
+          <span class="section-eyebrow">Projetos em destaque</span>
           <h2>Portfólio</h2>
-          <p>Exemplos de soluções que representam o tipo de projeto que a MS pode desenvolver para o seu negócio.</p>
+          <p>Conheça algumas das soluções que desenvolvi.</p>
         </div>
-        <div class="row" data-aos="fade-up" data-aos-delay="200">
-          <div class="col-lg-12 d-flex justify-content-center">
-            <ul id="portfolio-flters">
-              <li data-filter="*" class="filter-active">Tudo</li>
-              <li data-filter=".filter-sistemas">Sistemas</li>
-              <li data-filter=".filter-mobile">Mobile</li>
-              <li data-filter=".filter-sites">Sites</li>
-              <li data-filter=".filter-automacao">Automação</li>
-              <li data-filter=".filter-governo">Governo</li>
-              <li data-filter=".filter-instituto">Instituto</li>
-            </ul>
-          </div>
-        </div>
-        <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="400">
+        <div class="row g-4 portfolio-showcase-grid" data-aos="fade-up" data-aos-delay="150">
           <?php
-          function msPortfolioFiles(string $relativeFolder): array
-          {
-            $files = glob(__DIR__ . '/' . $relativeFolder . '/*.png') ?: [];
-            natsort($files);
-            return array_map(fn ($file) => $relativeFolder . '/' . basename($file), $files);
-          }
-
-          function msPortfolioScreenName(string $src, string $project): string
-          {
-            $filename = basename($src);
-            $slug = preg_replace('/^\d+-/', '', pathinfo($filename, PATHINFO_FILENAME));
-            $prefixes = [
-              'prato_web' => 'prato-web-',
-              'API_RELATORIO_PRATO' => 'api-relatorio-prato-',
-              'CENAF' => 'cenaf-',
-              'YANOMAMI' => 'yanomami-',
-              'locmotos' => 'locmotos-',
-              'romulo-nutri' => 'romulo-nutri-',
-              'SIGES' => 'siges-',
-              'restaurant-system' => 'restaurant-system-',
-            ];
-            $suffixes = ['-desktop', '-web-desktop', '-mobile-version'];
-            $slug = preg_replace('/^' . preg_quote($prefixes[$project] ?? '', '/') . '/', '', $slug);
-            $slug = preg_replace('/(' . implode('|', array_map(fn ($suffix) => preg_quote($suffix, '/'), $suffixes)) . ')$/', '', $slug);
-            return ucwords(str_replace('-', ' ', $slug));
-          }
-
-          $portfolioProjects = [
-            [
-              'name' => 'prato_web',
-              'title' => 'Prato Web',
-              'type' => 'Governo',
-              'platform' => 'Sistema Web Responsivo',
-              'filters' => ['filter-sistemas', 'filter-governo'],
-              'cover' => 'assets/img/portfolio/screenshots/prato_web/desktop/02-prato-web-dashboard-desktop.png',
-              'description' => 'Sistema web para gestão operacional, cadastros, senhas, relatórios e fechamento diário do Programa Prato Cheio.',
-              'screenshots' => [
-                'Desktop' => msPortfolioFiles('assets/img/portfolio/screenshots/prato_web/desktop'),
-              ],
-            ],
-            [
-              'name' => 'API_RELATORIO_PRATO',
-              'title' => 'API Relatório Prato',
-              'type' => 'Governo',
-              'platform' => 'Dashboard Web Responsivo',
-              'filters' => ['filter-sistemas', 'filter-automacao', 'filter-governo'],
-              'cover' => 'assets/img/portfolio/screenshots/API_RELATORIO_PRATO/desktop/02-api-relatorio-prato-dashboard-central-desktop.png',
-              'description' => 'Plataforma central para consolidação de relatórios, monitoramento de unidades, status de atualizações e indicadores operacionais.',
-              'screenshots' => [
-                'Desktop' => msPortfolioFiles('assets/img/portfolio/screenshots/API_RELATORIO_PRATO/desktop'),
-              ],
-            ],
-            [
-              'name' => 'YANOMAMI',
-              'title' => 'Yanomami',
-              'type' => 'Governo',
-              'platform' => 'Sistema Web Responsivo',
-              'filters' => ['filter-sistemas', 'filter-governo'],
-              'cover' => 'assets/img/portfolio/screenshots/YANOMAMI/desktop/02-yanomami-dashboard-desktop.png',
-              'description' => 'Sistema web desenvolvido para gestão, acompanhamento e organização de informações operacionais do projeto Yanomami.',
-              'screenshots' => [
-                'Desktop' => msPortfolioFiles('assets/img/portfolio/screenshots/YANOMAMI/desktop'),
-              ],
-            ],
-            [
-              'name' => 'CENAF',
-              'title' => 'CENAF',
-              'type' => 'Instituto',
-              'platform' => 'Sistema Web + Versão Mobile',
-              'filters' => ['filter-sistemas', 'filter-mobile', 'filter-instituto'],
-              'cover' => 'assets/img/portfolio/screenshots/CENAF/web-desktop/02-cenaf-dashboard-web-desktop.png',
-              'description' => 'Sistema web e mobile para cadastro, carteirinhas, atividades, relatórios e gestão de beneficiários.',
-              'screenshots' => [
-                'Web Desktop' => msPortfolioFiles('assets/img/portfolio/screenshots/CENAF/web-desktop'),
-                'Web Mobile' => msPortfolioFiles('assets/img/portfolio/screenshots/CENAF/web-mobile'),
-                'Versão Mobile' => msPortfolioFiles('assets/img/portfolio/screenshots/CENAF/mobile-version'),
-              ],
-            ],
-            [
-              'name' => 'locmotos',
-              'title' => 'Locmotos',
-              'type' => 'Comércio e Serviços',
-              'platform' => 'Sistema Web Responsivo',
-              'filters' => ['filter-sistemas'],
-              'cover' => 'assets/img/portfolio/screenshots/locmotos/desktop/01-locmotos-dashboard-desktop.png',
-              'description' => 'Gestão de locação de motos e bicicletas, com controle de frota, produtos, vendas, financeiro e relatórios.',
-              'screenshots' => [
-                'Desktop' => msPortfolioFiles('assets/img/portfolio/screenshots/locmotos/desktop'),
-              ],
-            ],
-            [
-              'name' => 'romulo-nutri',
-              'title' => 'Rômulo Nutri',
-              'type' => 'Nutrição',
-              'platform' => 'Site Institucional',
-              'filters' => ['filter-sites'],
-              'cover' => 'assets/img/portfolio/screenshots/romulo-nutri/desktop/01-romulo-nutri-inicio-desktop.png',
-              'description' => 'Site institucional para apresentação profissional, planos de acompanhamento nutricional, serviços e contato com a equipe.',
-              'screenshots' => [
-                'Desktop' => msPortfolioFiles('assets/img/portfolio/screenshots/romulo-nutri/desktop'),
-              ],
-            ],
-            [
-              'name' => 'SIGES',
-              'title' => 'SIGES — Gestão SEAS',
-              'type' => 'Governo',
-              'platform' => 'Sistema Web Responsivo',
-              'filters' => ['filter-sistemas', 'filter-governo'],
-              'cover' => 'assets/img/portfolio/screenshots/SIGES/desktop/01-siges-dashboard-desktop.png',
-              'description' => 'Sistema integrado para gestão da Secretaria de Estado da Assistência Social, com transporte, materiais, patrimônio, suporte de informática e relatórios.',
-              'screenshots' => [
-                'Desktop' => msPortfolioFiles('assets/img/portfolio/screenshots/SIGES/desktop'),
-              ],
-            ],
-            [
-              'name' => 'restaurant-system',
-              'title' => 'Restaurant System',
-              'type' => 'Alimentação',
-              'platform' => 'Sistema Web Responsivo',
-              'filters' => ['filter-sistemas'],
-              'cover' => 'assets/img/portfolio/screenshots/restaurant-system/desktop/02-restaurant-system-atendimento-desktop.png',
-              'description' => 'Gestão de restaurantes com atendimento, pedidos, cozinha, produtos, combos, mesas e indicadores operacionais.',
-              'screenshots' => [
-                'Desktop' => msPortfolioFiles('assets/img/portfolio/screenshots/restaurant-system/desktop'),
-              ],
-            ],
-          ];
-
-          foreach ($portfolioProjects as $project) {
-            $modalId = 'portfolioProject' . preg_replace('/[^A-Za-z0-9]/', '', $project['name']);
-            $filters = implode(' ', $project['filters']);
-            $totalScreens = array_sum(array_map('count', $project['screenshots']));
-            ?>
-            <div class="col-lg-6 portfolio-item <?php echo htmlspecialchars($filters); ?>">
-              <article class="portfolio-project-card">
-                <button class="portfolio-project-cover" type="button" data-bs-toggle="modal" data-bs-target="#<?php echo htmlspecialchars($modalId); ?>" aria-label="Ver telas do projeto <?php echo htmlspecialchars($project['title']); ?>">
-                  <img src="<?php echo htmlspecialchars($project['cover']); ?>" loading="lazy" alt="Capa do projeto <?php echo htmlspecialchars($project['title']); ?>">
-                  <span><?php echo htmlspecialchars($totalScreens); ?> telas</span>
-                </button>
-                <div class="portfolio-project-body">
-                  <div class="portfolio-project-meta">
-                    <span><?php echo htmlspecialchars($project['platform']); ?></span>
-                    <span><?php echo htmlspecialchars($project['type']); ?></span>
-                  </div>
-                  <h3><?php echo htmlspecialchars($project['title']); ?></h3>
-                  <p><?php echo htmlspecialchars($project['description']); ?></p>
-                  <button class="portfolio-project-action" type="button" data-bs-toggle="modal" data-bs-target="#<?php echo htmlspecialchars($modalId); ?>">Ver telas</button>
-                </div>
-              </article>
-            </div>
-            <?php
+          $featuredProjects = array_values(array_filter(
+            $portfolioProjects,
+            static fn (array $project): bool => $project['featured']
+          ));
+          foreach (array_slice($featuredProjects, 0, 3) as $project) {
+            msRenderPortfolioCard($project);
           }
           ?>
         </div>
-
-        <?php foreach ($portfolioProjects as $project) {
-          $modalId = 'portfolioProject' . preg_replace('/[^A-Za-z0-9]/', '', $project['name']);
-          ?>
-          <div class="modal fade portfolio-project-modal" id="<?php echo htmlspecialchars($modalId); ?>" tabindex="-1" aria-labelledby="<?php echo htmlspecialchars($modalId); ?>Label" aria-hidden="true">
-            <div class="modal-dialog modal-xl modal-dialog-scrollable">
-              <div class="modal-content">
-                <div class="modal-header">
-                  <div>
-                    <span class="portfolio-modal-kicker"><?php echo htmlspecialchars($project['platform']); ?> | <?php echo htmlspecialchars($project['type']); ?></span>
-                    <h3 class="modal-title" id="<?php echo htmlspecialchars($modalId); ?>Label"><?php echo htmlspecialchars($project['title']); ?></h3>
-                  </div>
-                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
-                </div>
-                <div class="modal-body">
-                  <p class="portfolio-modal-description"><?php echo htmlspecialchars($project['description']); ?></p>
-                  <?php foreach ($project['screenshots'] as $groupName => $screenshots) {
-                    if (count($screenshots) === 0) {
-                      continue;
-                    }
-                    ?>
-                    <div class="portfolio-screenshot-group">
-                      <h4><?php echo htmlspecialchars($groupName); ?></h4>
-                      <div class="row g-3">
-                        <?php foreach ($screenshots as $src) {
-                          $screenTitle = $project['title'] . ' - ' . msPortfolioScreenName($src, $project['name']);
-                          $isMobileShot = str_contains($src, 'mobile-version') || str_contains($src, 'web-mobile');
-                          ?>
-                          <div class="<?php echo $isMobileShot ? 'col-6 col-md-4 col-lg-3' : 'col-md-6 col-lg-4'; ?>">
-                            <a class="portfolio-screenshot-card portfolio-lightbox <?php echo $isMobileShot ? 'is-mobile-shot' : ''; ?>" href="<?php echo htmlspecialchars($src); ?>" data-gallery="<?php echo htmlspecialchars($project['name']); ?>Gallery" title="<?php echo htmlspecialchars($screenTitle); ?>">
-                              <img src="<?php echo htmlspecialchars($src); ?>" loading="lazy" alt="<?php echo htmlspecialchars($screenTitle); ?>">
-                              <span><?php echo htmlspecialchars(msPortfolioScreenName($src, $project['name'])); ?></span>
-                            </a>
-                          </div>
-                          <?php
-                        } ?>
-                      </div>
-                    </div>
-                    <?php
-                  } ?>
-                </div>
-              </div>
-            </div>
-          </div>
-        <?php } ?>
+        <div class="portfolio-showcase-footer" data-aos="fade-up" data-aos-delay="200">
+          <a class="portfolio-explore-button" href="/portfolio">
+            Explorar todos os projetos <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        <?php msRenderPortfolioModal($portfolioProjects); ?>
       </div>
     </section>
 
@@ -730,6 +539,7 @@ if ($path === '/wpp') {
   <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
   <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/js/portfolio.js"></script>
   <script src="assets/js/main.js"></script>
   <script>
     window.MS_COOKIE_CONFIG = {
